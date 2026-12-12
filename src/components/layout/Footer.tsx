@@ -16,8 +16,8 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-muted-foreground">
-              KI-Automatisierung für Kleingewerbe in Karlsruhe, Rastatt,
-              Ettlingen, Baden-Baden und Kehl.
+              KI-Beratung, Entwicklung und Integration — vor Ort von Frankfurt
+              über Stuttgart, Karlsruhe, Baden-Baden und Kehl bis Freiburg.
               <br />
               Forward Deployed Engineer (Freelance) für KI-Projekte.
             </p>

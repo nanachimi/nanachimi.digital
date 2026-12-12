@@ -34,7 +34,7 @@ export const faqItems: FAQItem[] = [
   {
     question: "Für welche Region bieten Sie das an?",
     answer:
-      "Wir arbeiten mit Betrieben in Karlsruhe, Rastatt, Ettlingen, Baden-Baden, Kehl und Umgebung. Gespräche finden per Video statt, auf Wunsch auch vor Ort.",
+      "Vor Ort arbeiten wir zwischen Frankfurt und Freiburg — unter anderem in Stuttgart, Karlsruhe, Ettlingen, Rastatt, Baden-Baden und Kehl. Gespräche finden per Video statt, auf Wunsch auch vor Ort.",
   },
   {
     question: "Wie schnell sehe ich Ergebnisse?",

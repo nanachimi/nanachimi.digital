@@ -6,9 +6,9 @@ import { CTASection } from "@/components/sections/CTASection";
 import { SITE_CONFIG } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "KI-Automatisierung in Karlsruhe, Rastatt, Ettlingen, Baden-Baden & Kehl",
+  title: "KI-Beratung & Automatisierung von Frankfurt bis Freiburg — Stuttgart, Karlsruhe, Baden-Baden, Kehl",
   description:
-    "KI-Automatisierung für Kleingewerbe in Karlsruhe, Rastatt, Ettlingen, Baden-Baden und Kehl: Angebote, E-Mails, Belege und Kundenanfragen automatisieren. Kostenloses Erstgespräch per Video oder vor Ort.",
+    "KI-Beratung, Entwicklung und Automatisierung vor Ort zwischen Frankfurt und Freiburg: Stuttgart, Karlsruhe, Ettlingen, Rastatt, Baden-Baden und Kehl. Kostenloses Erstgespräch per Video oder vor Ort.",
   alternates: { canonical: "/de/region/" },
 };
 
@@ -40,13 +40,22 @@ export default function RegionPage() {
               Region
             </p>
             <h1 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl !leading-[1.05]">
-              KI-Automatisierung für Kleingewerbe in Karlsruhe &amp; Mittelbaden
+              KI-Beratung &amp; Automatisierung von Frankfurt bis Freiburg
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#8B8F97]">
-              Wir arbeiten mit Betrieben in Karlsruhe, Rastatt, Ettlingen, Baden-Baden,
-              Kehl und Umgebung. Gespräche finden per Video statt — auf Wunsch kommen
-              wir auch vorbei.
+              Vor Ort arbeite ich entlang der Achse Frankfurt – Stuttgart – Karlsruhe –
+              Baden-Baden – Kehl – Freiburg: als Forward Deployed Engineer in Ihrem Team
+              oder für Kleingewerbe, die Abläufe mit KI vereinfachen wollen. Gespräche
+              finden per Video statt, auf Wunsch auch vor Ort; remote arbeite ich
+              überall.
             </p>
+            <Link
+              href="/de/leistungen/"
+              className="mt-6 inline-flex items-center text-sm font-semibold text-[#FFC62C] hover:underline"
+            >
+              Leistungen für Unternehmen: Beratung, FDE, Integration
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
             <nav aria-label="Städte" className="mt-8 flex flex-wrap gap-2">
               {regionCities.map((c) => (
                 <a
@@ -70,7 +79,7 @@ export default function RegionPage() {
             {regionCities.map((city) => (
               <article key={city.id} id={city.id} className="scroll-mt-24">
                 <h2 className="text-2xl font-bold md:text-3xl">
-                  KI-Automatisierung in {city.name}
+                  KI-Beratung &amp; Automatisierung in {city.name}
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
                   {city.intro}
@@ -93,8 +102,9 @@ export default function RegionPage() {
           <div className="mx-auto mt-16 max-w-4xl rounded-2xl border bg-[#f8f8f6] p-8">
             <h2 className="text-xl font-bold">Ihr Ort ist nicht dabei?</h2>
             <p className="mt-2 text-muted-foreground">
-              Wir arbeiten auch mit Betrieben in Bühl, Achern, Gaggenau, Bruchsal und
-              der weiteren Umgebung. Das Erstgespräch findet ohnehin per Video statt.
+              Auch Orte dazwischen gehören dazu, etwa Darmstadt, Heidelberg, Mannheim,
+              Pforzheim, Bruchsal, Bühl, Achern oder Offenburg. Das Erstgespräch findet
+              ohnehin per Video statt.
             </p>
             <Link
               href="/de/leistungen/erstgespraech/"

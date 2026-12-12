@@ -17,12 +17,14 @@ About 80 % of clients are larger companies giving freelance contracts; Kleingewe
    Signatur (SigG → today eIDAS + VDG), digitales Postfach, DSGVO, AI Act. Legal topics are
    offered as technical implementation, never as legal advice.
    The six "Was ich als FDE übernehme" steps each link to an article (see `scope.items[].article`).
-2. KI-Automatisierung für Kleingewerbe in Karlsruhe & Mittelbaden (home page, Region, section
+2. KI-Automatisierung für Kleingewerbe, on site from Frankfurt to Freiburg (home page, Region, section
    #kleingewerbe on /de/leistungen/ and /de/leistungen/<slug>/ detail pages).
 
 ## Target Clients
 - Kleingewerbe, Handwerksbetriebe, Praxen, Büros, Dienstleister, Gastronomie/Hotellerie
-- Region: Karlsruhe, Rastatt, Ettlingen, Baden-Baden, Kehl (and surroundings)
+- Region (widened 2026-12-12): on site from Frankfurt to Freiburg — Frankfurt am Main, Stuttgart, Karlsruhe,
+  Ettlingen, Rastatt, Baden-Baden, Kehl, Freiburg im Breisgau (`REGION_CITIES`/`REGION_LABEL` in constants.ts,
+  city texts in src/data/region.ts — keep them specific to avoid doorway pages); remote everywhere
 - Want to optimize everyday processes with AI; non-technical, time-poor, careful with money
 
 ## Offers

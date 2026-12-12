@@ -12,7 +12,7 @@ export function RegionTeaser() {
               In Ihrer Nähe
             </p>
             <h2 className="mt-3 text-2xl font-black tracking-tight md:text-3xl">
-              Für Betriebe in Karlsruhe &amp; Mittelbaden
+              Vor Ort von Frankfurt bis Freiburg
             </h2>
             <p className="mt-3 text-muted-foreground">
               Persönlich, regional und erreichbar — per Video oder auf Wunsch vor Ort.

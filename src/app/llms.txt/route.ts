@@ -12,7 +12,7 @@ export function GET() {
   const lines: string[] = [
     `# ${SITE_CONFIG.name}`,
     "",
-    `> ${SITE_CONFIG.founder} is a freelance Forward Deployed Engineer (FDE) who ships AI applications to production inside client teams, and the founder of ${SITE_CONFIG.name}, which offers AI process automation for small businesses (Kleingewerbe) in Karlsruhe, Rastatt, Ettlingen, Baden-Baden and Kehl, Germany. More than ${YEARS_OF_EXPERIENCE} years of experience building business-critical systems for SAP, Accenture, Commerzbank and the German Federal Office for Migration and Refugees (BAMF). CKAD and ISTQB certified. Works in German, English and French.`,
+    `> ${SITE_CONFIG.founder} is a freelance Forward Deployed Engineer (FDE) who ships AI applications to production inside client teams, and the founder of ${SITE_CONFIG.name}, which offers AI process automation for small businesses (Kleingewerbe). On site from Frankfurt to Freiburg (Stuttgart, Karlsruhe, Baden-Baden, Kehl), remote everywhere. More than ${YEARS_OF_EXPERIENCE} years of experience building business-critical systems for SAP, Accenture, Commerzbank and the German Federal Office for Migration and Refugees (BAMF). CKAD and ISTQB certified. Works in German, English and French.`,
     "",
     "## Services: AI consulting, Forward Deployed Engineer (freelance), development & integration",
     "",
@@ -23,7 +23,7 @@ export function GET() {
     "## AI automation for small businesses (German)",
     "",
     ...services.map((s) => `- [${s.title}](${base}/de/leistungen/${s.slug}/): ${s.shortDescription}`),
-    `- [Region](${base}/de/region/): Karlsruhe, Rastatt, Ettlingen, Baden-Baden, Kehl`,
+    `- [Region](${base}/de/region/): on site from Frankfurt to Freiburg: Frankfurt am Main, Stuttgart, Karlsruhe, Ettlingen, Rastatt, Baden-Baden, Kehl, Freiburg im Breisgau; remote everywhere`,
     `- [Über mich](${base}/de/ueber-mich/): profile, career, certifications and skills`,
     `- [Portfolio](${base}/de/portfolio/): own products and client projects`,
     `- [Kontakt](${base}/de/kontakt/): book a 30-minute call or send a project request with budget`,

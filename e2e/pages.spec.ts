@@ -7,7 +7,7 @@ const PAGES = [
   { path: "/de/leistungen/ki-automatisierung/", h1: /KI-Automatisierung/ },
   { path: "/de/leistungen/ki-assistent/", h1: /KI-Assistent/ },
   { path: "/de/leistungen/betrieb-und-wartung/", h1: /Betrieb/ },
-  { path: "/de/region/", h1: /Karlsruhe/ },
+  { path: "/de/region/", h1: /Frankfurt bis Freiburg/ },
   { path: "/de/kontakt/", h1: /sprechen/ },
   { path: "/de/ueber-mich/", h1: /Achille Nana Chimi/ },
   { path: "/de/portfolio/", h1: /./ },
@@ -163,10 +163,10 @@ test("years of experience are counted from 2015", async ({ page }) => {
   await expect(page.getByText(`${years}+ Jahre Erfahrung`).first()).toBeVisible();
 });
 
-test("region page covers all five cities", async ({ page }) => {
+test("region page covers every city from Frankfurt to Freiburg", async ({ page }) => {
   await page.goto("/de/region/");
-  for (const city of ["Karlsruhe", "Rastatt", "Ettlingen", "Baden-Baden", "Kehl"]) {
-    await expect(page.getByRole("heading", { name: `KI-Automatisierung in ${city}` })).toBeVisible();
+  for (const city of ["Frankfurt am Main", "Stuttgart", "Karlsruhe", "Ettlingen", "Rastatt", "Baden-Baden", "Kehl", "Freiburg im Breisgau"]) {
+    await expect(page.getByRole("heading", { name: `KI-Beratung & Automatisierung in ${city}` })).toBeVisible();
   }
 });
 

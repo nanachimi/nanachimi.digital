@@ -20,7 +20,7 @@ const serviceIcons: Record<string, React.ElementType> = { Search, Workflow, Bot,
 const KLEINGEWERBE = {
   title: "KI-Automatisierung für Kleingewerbe",
   intro:
-    "Für Handwerksbetriebe, Praxen, Büros und Dienstleister in Karlsruhe, Rastatt, Ettlingen, Baden-Baden und Kehl: weniger Routinearbeit, mehr Zeit für Kunden — von der Analyse bis zum laufenden Betrieb.",
+    "Für Handwerksbetriebe, Praxen, Büros und Dienstleister zwischen Frankfurt und Freiburg: weniger Routinearbeit, mehr Zeit für Kunden — von der Analyse bis zum laufenden Betrieb.",
   region: "Mehr zur Region",
 };
 

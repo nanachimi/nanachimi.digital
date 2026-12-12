@@ -29,7 +29,7 @@ import { REGION_LABEL, YEARS_OF_EXPERIENCE } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Über mich — Achille Nana Chimi, Forward Deployed Engineer & KI-Automatisierung",
   description:
-    `Achille Nana Chimi, Inhaber von NanaChimi Digital: über ${YEARS_OF_EXPERIENCE} Jahre Softwareentwicklung und Beratung für SAP, Accenture, Commerzbank und BAMF. Freelance Forward Deployed Engineer für KI-Projekte und KI-Automatisierung für Kleingewerbe in Karlsruhe & Mittelbaden.`,
+    `Achille Nana Chimi, Inhaber von NanaChimi Digital: über ${YEARS_OF_EXPERIENCE} Jahre Softwareentwicklung und Beratung für SAP, Accenture, Commerzbank und BAMF. Freelance Forward Deployed Engineer für KI-Projekte und KI-Automatisierung für Kleingewerbe — vor Ort von Frankfurt bis Freiburg.`,
   alternates: { canonical: "/de/ueber-mich/" },
 };
 
@@ -282,7 +282,7 @@ export default function UeberMichPage() {
                   Forward Deployed Engineer
                 </Link>{" "}
                 KI-Anwendungen direkt in den Teams meiner Kunden in Produktion.
-                Und ich unterstütze Kleingewerbe in Karlsruhe und Mittelbaden
+                Und ich unterstütze Kleingewerbe zwischen Frankfurt und Freiburg
                 dabei, wiederkehrende Büroaufgaben mit KI zu automatisieren.
               </p>
 

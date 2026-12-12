@@ -8,7 +8,7 @@ const spaceGrotesk = Space_Grotesk({ subsets: ["latin", "latin-ext"], variable: 
 
 export const metadata: Metadata = {
   title: {
-    default: `KI-Automatisierung für Kleingewerbe in Karlsruhe & Mittelbaden | ${SITE_CONFIG.name}`,
+    default: `KI-Beratung, Entwicklung & Integration von Frankfurt bis Freiburg | ${SITE_CONFIG.name}`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,

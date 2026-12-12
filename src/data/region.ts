@@ -13,6 +13,28 @@ export interface RegionCity {
  */
 export const regionCities: RegionCity[] = [
   {
+    name: "Frankfurt am Main",
+    id: "frankfurt",
+    intro:
+      "Frankfurt ist Finanz-, Messe- und Beratungsstandort. Banken, Versicherungen, Kanzleien und Dienstleister arbeiten mit vielen Dokumenten, strengen Vorgaben und hohen Anforderungen an Datenschutz und Nachvollziehbarkeit.",
+    useCases: [
+      "Dokumente und Verträge mit KI auswerten — mit menschlicher Freigabe",
+      "Qualifizierte elektronische Signatur und digitales Postfach in Abläufe einbinden",
+      "KI-Anwendungen DSGVO-konform und mit Blick auf den EU AI Act betreiben",
+    ],
+  },
+  {
+    name: "Stuttgart",
+    id: "stuttgart",
+    intro:
+      "Rund um Stuttgart prägen Fahrzeug- und Maschinenbau, ihre Zulieferer und ein starker Mittelstand die Wirtschaft. Viele Abläufe laufen über ERP-Systeme wie SAP, technische Dokumentation und Lieferantenkommunikation.",
+    useCases: [
+      "KI an SAP und bestehende Systeme anbinden",
+      "Technische Dokumentation durchsuchbar machen und Fragen dazu beantworten",
+      "Bestellungen, Lieferscheine und Rückfragen von Lieferanten automatisch erfassen",
+    ],
+  },
+  {
     name: "Karlsruhe",
     id: "karlsruhe",
     intro:
@@ -65,6 +87,17 @@ export const regionCities: RegionCity[] = [
       "Anfragen auf Deutsch und Französisch automatisch vorbereiten",
       "Zweisprachige Antworten auf häufige Fragen",
       "Angebote und Dokumente in beiden Sprachen erstellen",
+    ],
+  },
+  {
+    name: "Freiburg im Breisgau",
+    id: "freiburg",
+    intro:
+      "Freiburg ist Hochschul- und Gesundheitsstandort im Dreiländereck mit Frankreich und der Schweiz. Praxen, Forschung, Tourismus und Handwerk haben oft Kundschaft in mehreren Sprachen.",
+    useCases: [
+      "Terminanfragen und Patientenfragen strukturiert vorbereiten — datenschutzkonform",
+      "Mehrsprachige Anfragen auf Deutsch, Französisch und Englisch beantworten",
+      "Wissen aus Dokumenten und Richtlinien per KI-Suche zugänglich machen",
     ],
   },
 ];

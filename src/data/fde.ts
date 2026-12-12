@@ -55,7 +55,7 @@ export const fdeContent: Record<Locale, FdeContent> = {
       `Ich arbeite als Freelancer direkt in Ihrem Team — remote oder vor Ort — und bringe KI-Anwendungen vom ersten Anwendungsfall bis in den stabilen Betrieb. Mit über ${YEARS_OF_EXPERIENCE} Jahren Erfahrung in geschäftskritischen Systemen für SAP, Accenture, die Commerzbank und das BAMF.`,
     facts: [
       "Freelance: Projekt oder Einsatz auf Zeit",
-      "Remote oder vor Ort nach Absprache",
+      "Vor Ort von Frankfurt bis Freiburg, sonst remote",
       "Deutsch · English · Français",
       "CKAD- und ISTQB-zertifiziert",
     ],
@@ -306,7 +306,7 @@ export const fdeContent: Record<Locale, FdeContent> = {
         {
           question: "Arbeiten Sie auch für kleine Betriebe?",
           answer:
-            "Ja. Für Kleingewerbe in Karlsruhe und Mittelbaden gibt es eigene Leistungen: vom kostenlosen Erstgespräch über die Automatisierung einzelner Abläufe bis zum KI-Assistenten für Kundenanfragen.",
+            "Ja. Für Kleingewerbe zwischen Frankfurt und Freiburg gibt es eigene Leistungen: vom kostenlosen Erstgespräch über die Automatisierung einzelner Abläufe bis zum KI-Assistenten für Kundenanfragen.",
         },
       ],
     },
@@ -330,7 +330,7 @@ export const fdeContent: Record<Locale, FdeContent> = {
       `Je travaille en freelance directement dans votre équipe — à distance ou sur site — et j'amène vos applications d'IA du premier cas d'usage jusqu'à une exploitation stable. Avec plus de ${YEARS_OF_EXPERIENCE} ans d'expérience sur des systèmes critiques pour SAP, Accenture, la Commerzbank et le BAMF.`,
     facts: [
       "Freelance : projet ou mission à durée définie",
-      "À distance ou sur site selon les besoins",
+      "Sur site de Francfort à Fribourg-en-Brisgau, sinon à distance",
       "Français · English · Deutsch",
       "Certifié CKAD et ISTQB",
     ],
@@ -596,7 +596,7 @@ export const fdeContent: Record<Locale, FdeContent> = {
       `I work as a freelancer directly inside your team — remotely or on site — and take AI applications from the first use case to stable operation. With more than ${YEARS_OF_EXPERIENCE} years of experience building business-critical systems for SAP, Accenture, Commerzbank and the German Federal Office for Migration and Refugees (BAMF).`,
     facts: [
       "Freelance: project or time-boxed engagement",
-      "Remote or on site as needed",
+      "On site from Frankfurt to Freiburg, otherwise remote",
       "English · Deutsch · Français",
       "CKAD and ISTQB certified",
     ],

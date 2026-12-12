@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   name: "NanaChimi Digital",
   url: "https://nanachimi.digital",
   description:
-    "KI-Automatisierung für Kleingewerbe in Karlsruhe, Rastatt, Ettlingen, Baden-Baden und Kehl. Weniger Routinearbeit, mehr Zeit für Ihre Kunden — von der Analyse bis zum laufenden Betrieb.",
+    "KI-Beratung, Entwicklung und Integration zwischen Frankfurt und Freiburg — über Stuttgart, Karlsruhe, Baden-Baden und Kehl. Weniger Routinearbeit, mehr Zeit für Ihre Kunden — von der Analyse bis zum laufenden Betrieb.",
   contactEmail: "info@nanachimi.digital",
   founder: "Achille Nana Chimi",
   location: "67227 Frankenthal, Deutschland",
@@ -34,14 +34,18 @@ export const YEARS_OF_EXPERIENCE =
 
 /** Cities served — used in copy, the /region page and structured data. */
 export const REGION_CITIES = [
+  "Frankfurt am Main",
+  "Stuttgart",
   "Karlsruhe",
-  "Rastatt",
   "Ettlingen",
+  "Rastatt",
   "Baden-Baden",
   "Kehl",
+  "Freiburg im Breisgau",
 ] as const;
 
-export const REGION_LABEL = "Karlsruhe & Mittelbaden";
+/** On-site area (widened 2026-12-12): Frankfurt to Freiburg via Stuttgart, Karlsruhe, Baden-Baden, Kehl. */
+export const REGION_LABEL = "Frankfurt bis Freiburg";
 
 export const WHATSAPP_DEFAULT_MESSAGE =
   "Hallo, ich möchte Abläufe in meinem Betrieb mit KI vereinfachen. Können wir kurz sprechen?";

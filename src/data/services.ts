@@ -4,7 +4,7 @@ export const services: Service[] = [
   {
     slug: "erstgespraech",
     title: "Kostenloses Erstgespräch",
-    seoTitle: "Kostenloses Erstgespräch zu KI im Kleingewerbe — Karlsruhe & Mittelbaden",
+    seoTitle: "Kostenloses Erstgespräch zu KI im Kleingewerbe — Frankfurt bis Freiburg",
     shortDescription:
       "In 30 Minuten schauen wir gemeinsam auf Ihren Alltag: Wo geht jede Woche Zeit verloren — und was davon kann KI zuverlässig übernehmen? Sie bekommen eine ehrliche Einschätzung, auch wenn die Antwort „noch nicht“ lautet.",
     icon: "Search",
