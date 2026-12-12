@@ -66,6 +66,18 @@ Visitors state their budget in the project request form instead.
 - Fast, minimal friction, clear value proposition, direct conversion
 - Plain language: problems and outcomes, not technology
 
+## Charts & Illustrations (rule, 2026-12-12)
+- Every chart or figure shows real, sourced data: peer-reviewed studies or official statistics
+  (e.g. Destatis, Eurostat). Never invent, round up or "estimate" numbers for a visual.
+- Each figure links to its publication (DOI/arXiv/official page). Use the published version's numbers
+  and keep the exact wording of what was measured (e.g. "schneller erledigt", "mehr gelöste Anfragen pro Stunde").
+- Show the limits next to the gains (e.g. the −19 pp caveat) and the note "Studienergebnisse, keine Garantie".
+- Tie the conclusion to the founder's expertise: testing and human review, ISTQB certification and
+  experience (`YEARS_OF_EXPERIENCE`, never hard-coded).
+- Service pages are illustrated with what is delivered (e.g. the FDE pipeline), not with the founder photo;
+  the photo belongs on Über mich and article bylines.
+- Data lives in `src/data/` (example: `src/data/ai-roi.ts`); an e2e test checks that the sources are linked.
+
 ## Tone
 - Premium, clear, credible, direct, modern
 - No hype; honest about what AI can and cannot do

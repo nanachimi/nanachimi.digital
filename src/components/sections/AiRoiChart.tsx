@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AI_ROI_CAVEAT, AI_ROI_STUDIES } from "@/data/ai-roi";
+import { YEARS_OF_EXPERIENCE } from "@/lib/constants";
 
 const SCALE_MAX = 60; // percent at full bar width
 const CAVEAT_REF = AI_ROI_STUDIES.findIndex((s) => s.url === AI_ROI_CAVEAT.url) + 1;
@@ -80,7 +81,11 @@ export function AiRoiChart() {
           >
             [{CAVEAT_REF}]
           </a>
-          . Darum gehören Tests und menschliche Freigabe zu jedem Projekt.
+          . Darum wird jede Lösung vor dem Start systematisch getestet:{" "}
+          <span className="font-semibold text-white">
+            ISTQB-zertifiziert und mit über {YEARS_OF_EXPERIENCE} Jahren Erfahrung in geschäftskritischen Systemen
+          </span>
+          . Wichtige Schritte geben Sie selbst frei.
         </p>
       </div>
 
