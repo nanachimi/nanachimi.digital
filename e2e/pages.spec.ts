@@ -212,3 +212,18 @@ test("security headers are set", async ({ request }) => {
   expect(res.headers()["x-frame-options"]).toBe("DENY");
   expect(res.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
 });
+
+test("home ROI chart cites its studies", async ({ page }) => {
+  await page.goto("/de/");
+  const chart = page.getByTestId("ai-roi-chart");
+  await expect(chart).toBeVisible();
+  await expect(chart).not.toContainText("Ihr Alltag heute");
+  for (const url of [
+    "https://arxiv.org/abs/2302.06590",
+    "https://doi.org/10.1126/science.adh2586",
+    "https://papers.ssrn.com/abstract=4573321",
+    "https://doi.org/10.1093/qje/qjae044",
+  ]) {
+    await expect(chart.locator(`a[href="${url}"]`).first()).toHaveAttribute("rel", /noopener/);
+  }
+});
