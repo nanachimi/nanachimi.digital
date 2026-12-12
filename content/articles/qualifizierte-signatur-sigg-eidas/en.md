@@ -9,6 +9,8 @@ tags: [electronic signature, qualified electronic signature, QES, eIDAS, VDG, Ge
 
 **Since 29 July 2017, the qualified electronic signature (QES) in Germany no longer rests on the Signaturgesetz (SigG, the former German Signature Act) but directly on EU Regulation No 910/2014 (eIDAS); the Vertrauensdienstegesetz (VDG, German Trust Services Act) only governs national implementation.** Legally, this made the QES uniform across the EU and equivalent to a handwritten signature. Technically, it remains what it already was under the SigG: a signature based on a qualified X.509 certificate, created with a secure signature creation device — now complemented by European profiles, trusted lists and time stamps under RFC 3161.
 
+I have followed this topic since 2014. That year, at Hochschule Mannheim (today Technische Hochschule Mannheim), I wrote my bachelor's thesis “Konzept und Implementierung eines Softwaremoduls zur Überprüfung eines qualifizierten Zeitstempels nach SigG und RFC 3161” (design and implementation of a software module for verifying a qualified time stamp under the SigG and RFC 3161), on site at DMI GmbH & Co. KG in Münster, a company specialised in archiving patient records. My supervisor was Prof. Dr. Paul Schmücker, and I take this opportunity to pay tribute to his memory. The time stamp at the heart of that work is still a cornerstone of long-term evidential value today: see the section on the [RFC 3161 time stamp](#what-role-does-the-rfc-3161-time-stamp-play).
+
 This article is written for business and IT leads who integrate QES into workflows, line-of-business applications or a digital inbox. It is not legal advice.
 
 ## What is an electronic signature?

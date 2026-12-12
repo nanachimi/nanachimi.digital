@@ -9,6 +9,8 @@ tags: [elektronische Signatur, qualifizierte elektronische Signatur, QES, eIDAS,
 
 **Die qualifizierte elektronische Signatur (QES) beruht in Deutschland seit dem 29. Juli 2017 nicht mehr auf dem Signaturgesetz (SigG), sondern direkt auf der EU-Verordnung Nr. 910/2014 (eIDAS); das Vertrauensdienstegesetz (VDG) regelt nur noch die nationale Durchführung.** Rechtlich wurde die QES damit EU-weit einheitlich und gleichgestellt mit der handschriftlichen Unterschrift. Technisch bleibt sie, was sie unter dem SigG schon war: eine Signatur mit einem qualifizierten X.509-Zertifikat, erzeugt mit einer sicheren Signaturerstellungseinheit — heute ergänzt um europäische Profile, Vertrauenslisten und Zeitstempel nach RFC 3161.
 
+Mich begleitet dieses Thema seit 2014. Damals schrieb ich an der Hochschule Mannheim (heute Technische Hochschule Mannheim) meine Bachelorarbeit „Konzept und Implementierung eines Softwaremoduls zur Überprüfung eines qualifizierten Zeitstempels nach SigG und RFC 3161“ — in der Praxis, bei der DMI GmbH & Co. KG in Münster, die auf die Archivierung von Patientenakten spezialisiert ist. Betreut hat mich Prof. Dr. Paul Schmücker. Ich nutze diese Gelegenheit, ihm in dankbarer Erinnerung meine Anerkennung auszusprechen. Der Zeitstempel, um den es damals ging, ist bis heute ein Kernstück der Langzeitbeweiskraft: mehr dazu im Abschnitt [Zeitstempel nach RFC 3161](#welche-rolle-spielt-der-zeitstempel-nach-rfc-3161).
+
 Dieser Artikel richtet sich an Fach- und IT-Verantwortliche, die QES in Abläufe, Fachverfahren oder ein digitales Postfach einbinden. Er ersetzt keine Rechtsberatung.
 
 ## Was ist eine elektronische Signatur?
