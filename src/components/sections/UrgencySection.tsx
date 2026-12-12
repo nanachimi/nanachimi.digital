@@ -153,8 +153,8 @@ export function UrgencySection() {
             <div className="text-xs text-[#6a6e76] mt-1">Von Anfang an mitgedacht</div>
           </div>
           <div className="text-center rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-            <div className="text-3xl font-black text-blue-400">CKAD</div>
-            <div className="text-xs text-[#6a6e76] mt-1">& ISTQB zertifiziert</div>
+            <div className="text-3xl font-black text-blue-400">ISTQB</div>
+            <div className="text-xs text-[#6a6e76] mt-1">& CKAD zertifiziert</div>
           </div>
         </div>
 
