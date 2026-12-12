@@ -161,15 +161,25 @@ export function FdePage({ locale }: { locale: Locale }) {
             <p className="mt-4 text-lg text-muted-foreground">{c.areas.intro}</p>
           </div>
           <div className="mx-auto mt-12 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {c.areas.items.map((a) => (
-              <article key={a.id} id={a.id} className="scroll-mt-24 rounded-2xl border bg-white p-6 shadow-sm">
-                <span className="inline-block rounded-full bg-[#FFC62C]/15 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-[#8a6500]">
-                  {a.tag}
-                </span>
-                <h3 className="mt-3 text-lg font-bold">{a.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a.text}</p>
-              </article>
-            ))}
+            {c.areas.items.map((a) => {
+              const href = articleHref(a.article);
+              return (
+                <article key={a.id} id={a.id} className="flex scroll-mt-24 flex-col rounded-2xl border bg-white p-6 shadow-sm">
+                  <span className="self-start rounded-full bg-[#FFC62C]/15 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-[#8a6500]">
+                    {a.tag}
+                  </span>
+                  <h3 className="mt-3 text-lg font-bold">{a.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{a.text}</p>
+                  {href && (
+                    <Link href={href} className="mt-4 inline-flex items-center text-sm font-semibold hover:text-[#b8860b]">
+                      {c.scope.readMore}
+                      <span className="sr-only">: {a.title}</span>
+                      <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

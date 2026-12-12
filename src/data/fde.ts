@@ -16,7 +16,7 @@ export interface FdeContent {
   bookingNote?: string;
   definition: { title: string; paragraphs: string[] };
   when: { title: string; items: { title: string; text: string }[] };
-  areas: { title: string; intro: string; items: { id: string; tag: string; title: string; text: string }[] };
+  areas: { title: string; intro: string; items: { id: string; tag: string; title: string; text: string; article?: string }[] };
   /** `article` = folder id in content/articles; the card links to its translation. */
   scope: { title: string; intro: string; items: { title: string; text: string; article?: string }[]; readMore: string };
   stack: { title: string; items: string[] };
@@ -132,6 +132,7 @@ export const fdeContent: Record<Locale, FdeContent> = {
         },
         {
           id: "qes",
+          article: "qualifizierte-signatur-sigg-eidas",
           tag: "Qualifizierte Signatur",
           title: "Qualifizierte elektronische Signatur (QES)",
           text: "Einbindung der QES in digitale Abläufe wie Verträge, Anträge und Bescheide — über qualifizierte Vertrauensdiensteanbieter und Fernsignatur, inklusive Signaturprüfung. Rechtsgrundlage sind heute eIDAS-Verordnung und Vertrauensdienstegesetz (VDG), die 2017 das Signaturgesetz (SigG) abgelöst haben.",
@@ -407,6 +408,7 @@ export const fdeContent: Record<Locale, FdeContent> = {
         },
         {
           id: "qes",
+          article: "qualifizierte-signatur-sigg-eidas",
           tag: "Signature qualifiée",
           title: "Signature électronique qualifiée (QES)",
           text: "Intégration de la signature électronique qualifiée dans vos processus numériques — contrats, demandes, décisions — via des prestataires de services de confiance qualifiés et la signature à distance, vérification comprise. Cadre : règlement eIDAS (et, en Allemagne, le VDG qui a remplacé la loi SigG en 2017).",
@@ -672,6 +674,7 @@ export const fdeContent: Record<Locale, FdeContent> = {
         },
         {
           id: "qes",
+          article: "qualifizierte-signatur-sigg-eidas",
           tag: "Qualified signature",
           title: "Qualified electronic signatures (QES)",
           text: "Embedding qualified electronic signatures in digital workflows — contracts, applications, official notices — via qualified trust service providers and remote signing, including validation. Legal basis: the eIDAS Regulation (in Germany together with the VDG, which replaced the Signature Act, SigG, in 2017).",
