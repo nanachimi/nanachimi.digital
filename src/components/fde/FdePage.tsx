@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Bot, CalendarDays, Check, Search, Send, Shield, Workflow } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,6 +5,7 @@ import { ArticleCard } from "@/components/articles/ArticleCard";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import RevealContact from "@/components/kontakt/RevealContact";
 import { ProjectInquiryForm } from "@/components/inquiry/ProjectInquiryForm";
+import { FdeServicesVisual } from "@/components/fde/FdeServicesVisual";
 import { fdeContent } from "@/data/fde";
 import { services } from "@/data/services";
 import { articlePath } from "@/lib/i18n";
@@ -147,18 +147,7 @@ export function FdePage({ locale }: { locale: Locale }) {
               <LanguageSwitcher current={locale} paths={PATHS.fde} dark className="mt-8" />
             </div>
             <div className="shrink-0 self-center">
-              <div className="relative">
-                <div className="absolute -inset-2 rounded-2xl bg-gradient-to-br from-[#FFC62C]/30 to-[#FFC62C]/5 blur-md" />
-                <Image
-                  src="/founder.jpg"
-                  alt={`${SITE_CONFIG.founder}, Forward Deployed Engineer`}
-                  width={300}
-                  height={300}
-                  priority
-                  className="relative h-[220px] w-[220px] rounded-2xl object-cover shadow-2xl md:h-[300px] md:w-[300px]"
-                />
-              </div>
-              <p className="mt-4 text-center font-semibold text-white">{SITE_CONFIG.founder}</p>
+              <FdeServicesVisual locale={locale} steps={c.scope.items} />
             </div>
           </div>
         </div>

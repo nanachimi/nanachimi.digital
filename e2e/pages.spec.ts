@@ -123,6 +123,9 @@ test("services page carries the FDE offer and its keywords", async ({ page }) =>
   }
   // hreflang links the merged page to the English and French FDE pages
   await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href", /\/en\/forward-deployed-engineer\/$/);
+  // the hero illustrates the services (not the founder photo)
+  await expect(page.getByTestId("fde-services-visual")).toBeVisible();
+  await expect(page.locator('section').first().locator('img[src*="founder"]')).toHaveCount(0);
   // every "Was ich als FDE übernehme" step links to its article
   await expect(page.getByRole("link", { name: /Artikel lesen/ })).toHaveCount(6);
 });
