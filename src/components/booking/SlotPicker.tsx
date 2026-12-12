@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { CheckCircle2, Calendar, Clock, ChevronLeft, ChevronRight } from "lucide-react";
+import { CheckCircle2, Calendar, CalendarPlus, Clock, ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
+import { BOOKING_CONFIG } from "@/lib/booking/config";
+import { buildIcs, zonedToUtc } from "@/lib/booking/ics";
+import { whatsappLink } from "@/lib/constants";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -14,10 +17,29 @@ interface TimeSlot {
 }
 
 interface SlotPickerProps {
-  /** If provided, booking is linked to this submission (onboarding flow) */
-  submissionId?: string;
-  /** Dark theme (onboarding) or light theme (kontakt page) */
   theme?: "dark" | "light";
+}
+
+/** Download an .ics file for the booked slot (customer side, no e-mail needed). */
+function downloadIcs(slot: TimeSlot) {
+  const tz = BOOKING_CONFIG.timeZone;
+  const ics = buildIcs({
+    uid: `${slot.date}-${slot.startTime}@nanachimi.digital`,
+    start: zonedToUtc(slot.date, slot.startTime, tz),
+    end: zonedToUtc(slot.date, slot.endTime, tz),
+    title: BOOKING_CONFIG.meetingTitle,
+    description: BOOKING_CONFIG.meetingUrl
+      ? `Videocall: ${BOOKING_CONFIG.meetingUrl}`
+      : "Den Link zum Gespräch erhalten Sie vorab von uns.",
+    location: BOOKING_CONFIG.meetingUrl || undefined,
+    url: BOOKING_CONFIG.meetingUrl || undefined,
+  });
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "erstgespraech-termin.ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1_000);
 }
 
 // ---------------------------------------------------------------------------
@@ -135,7 +157,7 @@ function t(theme: "dark" | "light") {
 
 type PickerState = "picking" | "contact" | "confirming" | "booking" | "booked";
 
-export default function SlotPicker({ submissionId, theme = "dark" }: SlotPickerProps) {
+export default function SlotPicker({ theme = "dark" }: SlotPickerProps) {
   const [state, setState] = useState<PickerState>("picking");
   const [slots, setSlots] = useState<TimeSlot[]>([]);
   const [loading, setLoading] = useState(true);
@@ -145,8 +167,10 @@ export default function SlotPicker({ submissionId, theme = "dark" }: SlotPickerP
   const [selectedSlot, setSelectedSlot] = useState<TimeSlot | null>(null);
   const [scrollOffset, setScrollOffset] = useState(0);
 
-  // Contact info (used when no submissionId)
   const [contactName, setContactName] = useState("");
+  const [contactFirma, setContactFirma] = useState("");
+  const [contactAnliegen, setContactAnliegen] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactPhone, setContactPhone] = useState("");
 
@@ -190,13 +214,7 @@ export default function SlotPicker({ submissionId, theme = "dark" }: SlotPickerP
   // Handle "Weiter" after slot selection
   function handleSlotContinue() {
     if (!selectedSlot) return;
-    if (submissionId) {
-      // Onboarding flow: skip contact form
-      setState("confirming");
-    } else {
-      // Kontakt page: collect name + email first
-      setState("contact");
-    }
+    setState("contact");
   }
 
   // Handle booking
@@ -206,18 +224,16 @@ export default function SlotPicker({ submissionId, theme = "dark" }: SlotPickerP
     setError(null);
 
     try {
-      const bookingBody: Record<string, string | undefined> = {
+      const bookingBody = {
         date: selectedSlot.date,
         startTime: selectedSlot.startTime,
+        name: contactName,
+        email: contactEmail,
+        telefon: contactPhone,
+        firma: contactFirma,
+        anliegen: contactAnliegen,
+        website: honeypot,
       };
-
-      if (submissionId) {
-        bookingBody.submissionId = submissionId;
-      } else {
-        bookingBody.name = contactName;
-        bookingBody.email = contactEmail;
-        bookingBody.telefon = contactPhone;
-      }
 
       const res = await fetch("/api/bookings", {
         method: "POST",
@@ -254,6 +270,9 @@ export default function SlotPicker({ submissionId, theme = "dark" }: SlotPickerP
         </h3>
         <p className={`mt-2 ${styles.muted}`}>
           Wir freuen uns auf das Gespräch mit Ihnen.
+          {BOOKING_CONFIG.meetingUrl
+            ? " Den Link zum Videocall finden Sie unten und im Kalendereintrag."
+            : " Den Link zum Videocall senden wir Ihnen vorab persönlich."}
         </p>
         <div className={`mx-auto mt-6 max-w-sm rounded-xl border p-5 ${styles.card}`}>
           <div className="flex items-center gap-3 text-left">
@@ -268,6 +287,37 @@ export default function SlotPicker({ submissionId, theme = "dark" }: SlotPickerP
               {selectedSlot.startTime} – {selectedSlot.endTime} Uhr
             </span>
           </div>
+          {BOOKING_CONFIG.meetingUrl && (
+            <a
+              href={BOOKING_CONFIG.meetingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 block break-all text-left text-sm font-medium text-[#FFC62C] underline underline-offset-4"
+            >
+              {BOOKING_CONFIG.meetingUrl}
+            </a>
+          )}
+        </div>
+        <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3">
+          <button
+            type="button"
+            onClick={() => downloadIcs(selectedSlot)}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFC62C] px-6 py-3 text-sm font-bold text-[#111318] hover:bg-[#e6b228]"
+          >
+            <CalendarPlus className="h-4 w-4" />
+            Zum Kalender hinzufügen
+          </button>
+          <a
+            href={whatsappLink(
+              `Hallo, ich habe ein Erstgespräch am ${formatDateGerman(selectedSlot.date)} um ${selectedSlot.startTime} Uhr gebucht.`,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-medium transition-colors ${styles.ghost}`}
+          >
+            <MessageCircle className="h-4 w-4" />
+            Fragen vorab? Per WhatsApp schreiben
+          </a>
         </div>
       </div>
     );
@@ -287,14 +337,16 @@ export default function SlotPicker({ submissionId, theme = "dark" }: SlotPickerP
           Damit wir den Termin bestätigen können.
         </p>
 
-        <div className={`mx-auto mt-6 max-w-md rounded-xl border p-6 ${styles.card}`}>
+        <div className={`relative mx-auto mt-6 max-w-md rounded-xl border p-6 ${styles.card}`}>
           <div className="space-y-4">
             <div>
-              <label className={`block text-sm font-medium mb-1.5 ${styles.label}`}>
+              <label htmlFor="booking-name" className={`block text-sm font-medium mb-1.5 ${styles.label}`}>
                 Name *
               </label>
               <input
+                id="booking-name"
                 type="text"
+                autoComplete="name"
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
                 placeholder="Ihr vollständiger Name"
@@ -302,11 +354,13 @@ export default function SlotPicker({ submissionId, theme = "dark" }: SlotPickerP
               />
             </div>
             <div>
-              <label className={`block text-sm font-medium mb-1.5 ${styles.label}`}>
+              <label htmlFor="booking-email" className={`block text-sm font-medium mb-1.5 ${styles.label}`}>
                 E-Mail *
               </label>
               <input
+                id="booking-email"
                 type="email"
+                autoComplete="email"
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
                 placeholder="ihre@email.de"
@@ -314,15 +368,57 @@ export default function SlotPicker({ submissionId, theme = "dark" }: SlotPickerP
               />
             </div>
             <div>
-              <label className={`block text-sm font-medium mb-1.5 ${styles.label}`}>
+              <label htmlFor="booking-telefon" className={`block text-sm font-medium mb-1.5 ${styles.label}`}>
                 Telefon *
               </label>
               <input
+                id="booking-telefon"
                 type="tel"
                 value={contactPhone}
                 onChange={(e) => setContactPhone(e.target.value)}
-                placeholder="+49 123 456 789"
+                placeholder="+49 721 123456"
+                autoComplete="tel"
                 className={`w-full rounded-lg border px-4 py-2.5 text-sm outline-none transition-colors focus:ring-2 ${styles.input}`}
+              />
+            </div>
+            <div>
+              <label htmlFor="booking-firma" className={`block text-sm font-medium mb-1.5 ${styles.label}`}>
+                Betrieb <span className="font-normal opacity-70">(optional)</span>
+              </label>
+              <input
+                id="booking-firma"
+                type="text"
+                value={contactFirma}
+                onChange={(e) => setContactFirma(e.target.value)}
+                placeholder="z. B. Malerbetrieb Muster, Ettlingen"
+                autoComplete="organization"
+                className={`w-full rounded-lg border px-4 py-2.5 text-sm outline-none transition-colors focus:ring-2 ${styles.input}`}
+              />
+            </div>
+            <div>
+              <label htmlFor="booking-anliegen" className={`block text-sm font-medium mb-1.5 ${styles.label}`}>
+                Welche Aufgabe kostet Sie am meisten Zeit? <span className="font-normal opacity-70">(optional)</span>
+              </label>
+              <textarea
+                id="booking-anliegen"
+                value={contactAnliegen}
+                onChange={(e) => setContactAnliegen(e.target.value)}
+                rows={3}
+                maxLength={1000}
+                placeholder="z. B. Angebote schreiben, E-Mails beantworten, Belege sortieren"
+                className={`w-full rounded-lg border px-4 py-2.5 text-sm outline-none transition-colors focus:ring-2 ${styles.input}`}
+              />
+            </div>
+            {/* Honeypot — hidden from people, filled by bots */}
+            <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
+              <label htmlFor="booking-website">Website</label>
+              <input
+                id="booking-website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
               />
             </div>
           </div>
@@ -391,8 +487,8 @@ export default function SlotPicker({ submissionId, theme = "dark" }: SlotPickerP
           </div>
 
           <p className={`mt-4 text-sm ${styles.subtle}`}>
-            30-minütiges Beratungsgespräch — wir besprechen Ihr Projekt
-            und klären offene Fragen.
+            30 Minuten kostenloses Erstgespräch — wir sprechen über Ihre Abläufe
+            und zeigen, was KI übernehmen kann.
           </p>
 
           {error && (
@@ -402,7 +498,7 @@ export default function SlotPicker({ submissionId, theme = "dark" }: SlotPickerP
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <button
               onClick={() => {
-                setState(submissionId ? "picking" : "contact");
+                setState("contact");
                 setError(null);
               }}
               className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${styles.ghost}`}
@@ -443,8 +539,8 @@ export default function SlotPicker({ submissionId, theme = "dark" }: SlotPickerP
         <div className={`rounded-xl border p-8 text-center ${styles.card}`}>
           <Calendar className={`mx-auto h-10 w-10 ${styles.muted}`} />
           <p className={`mt-4 ${styles.muted}`}>
-            Aktuell sind keine Termine verfügbar. Bitte kontaktieren Sie uns
-            direkt.
+            Aktuell sind keine Termine frei. Schreiben Sie uns gern direkt per
+            WhatsApp — wir finden einen Termin.
           </p>
         </div>
       ) : (

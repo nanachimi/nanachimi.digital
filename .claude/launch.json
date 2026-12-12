@@ -7,6 +7,13 @@
       "runtimeArgs": ["run", "dev", "--", "-p", "3001"],
       "port": 3001,
       "autoPort": false
+    },
+    {
+      "name": "nanachimi-preview (Worker + booking API)",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview"],
+      "port": 8787,
+      "autoPort": false
     }
   ]
 }

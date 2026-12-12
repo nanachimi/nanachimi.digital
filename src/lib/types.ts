@@ -33,6 +33,12 @@ export interface Service {
   features: string[];
   idealFor: string;
   process: { step: number; title: string; description: string }[];
+  /** SEO title (without site name) */
+  seoTitle: string;
+  /** Who this is for — shown in the sidebar */
+  targetGroups: string[];
+  /** Concrete everyday examples */
+  examples: { title: string; description: string }[];
 }
 
 export interface FAQItem {

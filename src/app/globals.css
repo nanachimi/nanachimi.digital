@@ -74,3 +74,59 @@
     display: none;
   }
 }
+
+/* Article body (Markdown rendered at build time) */
+.article-body {
+  @apply text-[1.075rem] leading-[1.8] text-[#2a2d33];
+}
+.article-body > * + * {
+  @apply mt-5;
+}
+.article-body h2 {
+  @apply mt-12 scroll-mt-24 text-2xl font-bold leading-snug tracking-tight text-[#111318] md:text-3xl;
+}
+.article-body h3 {
+  @apply mt-8 scroll-mt-24 text-xl font-bold text-[#111318];
+}
+.article-body h4 {
+  @apply mt-6 font-bold text-[#111318];
+}
+.article-body a {
+  @apply font-medium text-[#111318] underline decoration-[#FFC62C] decoration-2 underline-offset-4 hover:decoration-[#111318];
+}
+.article-body strong {
+  @apply font-semibold text-[#111318];
+}
+.article-body ul {
+  @apply list-disc space-y-2 pl-6 marker:text-[#d4a20f];
+}
+.article-body ol {
+  @apply list-decimal space-y-2 pl-6 marker:font-semibold;
+}
+.article-body blockquote {
+  @apply border-l-4 border-[#FFC62C] bg-[#FFC62C]/[0.06] px-5 py-3 italic;
+}
+.article-body code {
+  @apply rounded bg-[#f1f1ee] px-1.5 py-0.5 font-mono text-[0.9em];
+}
+.article-body pre {
+  @apply overflow-x-auto rounded-xl bg-[#111318] p-5 text-sm leading-relaxed text-[#e6e6e6];
+}
+.article-body pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+.article-body table {
+  @apply block w-full overflow-x-auto border-collapse text-[0.95rem];
+}
+.article-body th {
+  @apply border-b-2 border-[#111318] px-3 py-2 text-left font-bold;
+}
+.article-body td {
+  @apply border-b px-3 py-2 align-top;
+}
+.article-body hr {
+  @apply my-10 border-t;
+}
+.article-body img {
+  @apply rounded-xl;
+}

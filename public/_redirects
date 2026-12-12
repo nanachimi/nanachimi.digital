@@ -1,0 +1,54 @@
+# Default language: German. 302 so the root can later pick a language.
+/                                 /de/                             302
+# International pages: the FDE page is the entry point in French and English.
+/en                               /en/forward-deployed-engineer/   302
+/en/                              /en/forward-deployed-engineer/   302
+/fr                               /fr/forward-deployed-engineer/   302
+/fr/                              /fr/forward-deployed-engineer/   302
+# The German FDE page is merged into the services page (2026-12-11)
+/de/forward-deployed-engineer     /de/leistungen/                  301
+/de/forward-deployed-engineer/    /de/leistungen/                  301
+# "KI-Check" renamed to "Erstgespräch" (2026-12-12)
+/de/leistungen/ki-check           /de/leistungen/erstgespraech/    301
+/de/leistungen/ki-check/          /de/leistungen/erstgespraech/    301
+/leistungen/ki-check              /de/leistungen/erstgespraech/    301
+/leistungen/ki-check/             /de/leistungen/erstgespraech/    301
+
+# v1 → v2 (AI automation repositioning) — removed pages
+/leistungen/48h-mvp*              /de/leistungen/ki-automatisierung/  301
+/leistungen/individuelle-loesung* /de/leistungen/ki-automatisierung/  301
+/leistungen/app-entwicklung*      /de/leistungen/                     301
+/onboarding*                      /de/kontakt/                        301
+/angebot/*                        /de/kontakt/                        301
+/affiliates*                      /de/                                301
+/partner-agb*                     /de/agb/                            301
+/backoffice*                      /de/                                301
+
+# Pre-/de URLs → /de (keeps existing links and rankings)
+/leistungen                       /de/leistungen/                  301
+/leistungen/*                     /de/leistungen/:splat            301
+/portfolio                        /de/portfolio/                   301
+/portfolio/                       /de/portfolio/                   301
+# (no wildcard: /portfolio/*.png|jpg are real image files)
+/portfolio/cerebra                 /de/portfolio/cerebra/         301
+/portfolio/cerebra/                /de/portfolio/cerebra/         301
+/portfolio/kumlix                  /de/portfolio/kumlix/          301
+/portfolio/kumlix/                 /de/portfolio/kumlix/          301
+/portfolio/makkala                 /de/portfolio/makkala/         301
+/portfolio/makkala/                /de/portfolio/makkala/         301
+/portfolio/movovia                 /de/portfolio/movovia/         301
+/portfolio/movovia/                /de/portfolio/movovia/         301
+/portfolio/credilis                /de/portfolio/credilis/        301
+/portfolio/credilis/               /de/portfolio/credilis/        301
+/region                           /de/region/                      301
+/region/*                         /de/region/                      301
+/kontakt                          /de/kontakt/                     301
+/kontakt/*                        /de/kontakt/                     301
+/ueber-mich                       /de/ueber-mich/                  301
+/ueber-mich/*                     /de/ueber-mich/                  301
+/impressum                        /de/impressum/                   301
+/impressum/*                      /de/impressum/                   301
+/datenschutz                      /de/datenschutz/                 301
+/datenschutz/*                    /de/datenschutz/                 301
+/agb                              /de/agb/                         301
+/agb/*                            /de/agb/                         301

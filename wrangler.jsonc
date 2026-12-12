@@ -1,0 +1,44 @@
+{
+  // Cloudflare Worker: static site (./out from `next build`) + booking API.
+  // Free plan is sufficient: Workers, static assets, D1, Cron Triggers, Email Routing.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nanachimi-digital",
+  // Cloudflare account "nanachimi" (same account as the nanachimi.digital zone; custom
+  // domains require the Worker and the zone to live in one account).
+  "account_id": "5f9a7310c8a87355e4bf287c8e466f59",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nanachimi-bookings",
+      "database_id": "0340f84e-f680-40c8-b087-5cf2708db0bf",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  // Booking notifications via Cloudflare Email Routing (enable it for the zone and
+  // verify NOTIFY_TO as a destination address first), then uncomment:
+  // "send_email": [{ "name": "NOTIFY", "destination_address": "you@example.com" }],
+  "vars": {
+    "SITE_URL": "https://nanachimi.digital",
+    "NOTIFY_FROM": "termine@nanachimi.digital",
+    "NOTIFY_TO": ""
+  },
+  // Secret (not in git): npx wrangler secret put CANCEL_SECRET
+  "triggers": { "crons": ["17 3 * * *"] },
+  "observability": { "enabled": true },
+  // Production: served on nanachimi.digital (www is redirected to the apex by a
+  // Cloudflare Redirect Rule). The *.workers.dev preview URL is disabled.
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "nanachimi.digital", "custom_domain": true },
+    { "pattern": "www.nanachimi.digital", "custom_domain": true }
+  ]
+}

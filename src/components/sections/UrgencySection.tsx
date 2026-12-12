@@ -1,177 +1,58 @@
 "use client";
 
-import { TrendingUp, Clock, Zap, Rocket, ArrowRight, CalendarX, BrainCircuit, HandCoins, Timer, ShieldAlert, Bot, Lightbulb, HeartHandshake } from "lucide-react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { FileText, Inbox, MessageSquare, Receipt } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useABTest } from "@/components/ab/ABProvider";
+import { WhatsAppButton } from "@/components/cta/WhatsAppButton";
 
-// ─── Variant A: FOMO — "Ihre Konkurrenz baut bereits" ───────────
+// ─── Pain points of small businesses (Kleingewerbe) ──────────────
 
-const FOMO_REASONS = [
+const REASONS = [
   {
-    icon: Rocket,
-    title: "Wer heute baut, gewinnt morgen",
+    icon: FileText,
+    title: "Angebote schreiben bis spät abends",
     description:
-      "Digitale Märkte bewegen sich schnell. Wer jetzt ein eigenes Produkt launcht, sichert sich einen Vorsprung — bevor die Konkurrenz aufholt.",
+      "Tagsüber beim Kunden, abends am Schreibtisch. KI erstellt den Angebotsentwurf aus Ihren Stichpunkten — Sie prüfen nur noch.",
     color: "text-[#FFC62C]",
     bgColor: "bg-[#FFC62C]/[0.08]",
     hoverBg: "group-hover:bg-[#FFC62C]/[0.15]",
   },
   {
-    icon: TrendingUp,
-    title: "Digitale Produkte skalieren ohne Sie",
+    icon: Inbox,
+    title: "Das Postfach läuft über",
     description:
-      "Eine digitale Lösung arbeitet 24/7 — ohne Urlaub, ohne Krankheitstage. Einmal gebaut, spart sie Ihnen jeden Tag Zeit.",
+      "Anfragen, Rückfragen, Rechnungen — alles durcheinander. KI sortiert, fasst zusammen und bereitet Antworten vor.",
     color: "text-emerald-400",
     bgColor: "bg-emerald-400/[0.08]",
     hoverBg: "group-hover:bg-emerald-400/[0.15]",
   },
   {
-    icon: Clock,
-    title: "Der Markt wartet nicht",
+    icon: MessageSquare,
+    title: "Immer wieder dieselben Fragen",
     description:
-      "Andere in Ihrer Branche sind schon digital unterwegs. Jeden Monat, den Sie warten, ist ein Monat, in dem jemand anderes Ihre Nische besetzt.",
-    color: "text-amber-400",
-    bgColor: "bg-amber-400/[0.08]",
-    hoverBg: "group-hover:bg-amber-400/[0.15]",
-  },
-  {
-    icon: Zap,
-    title: "So einfach war es noch nie",
-    description:
-      "In Tagen statt Monaten die erste Version starten. Die Einstiegshürde war noch nie so niedrig — ab 299 €.",
+      "Öffnungszeiten, Preise, Termine. Ein KI-Assistent beantwortet Standardfragen sofort — auch abends und am Wochenende.",
     color: "text-blue-400",
     bgColor: "bg-blue-400/[0.08]",
     hoverBg: "group-hover:bg-blue-400/[0.15]",
   },
-];
-
-// ─── Variant B: Pain — "Wie viel kostet Sie der Alltag?" ─────────
-
-const PAIN_REASONS = [
   {
-    icon: CalendarX,
-    title: "Jeden Tag die gleichen Handgriffe",
+    icon: Receipt,
+    title: "Belege abtippen und ablegen",
     description:
-      "Termine koordinieren, Bestellungen abtippen, Rechnungen schreiben — manuell, immer wieder. Zeit, die Ihnen für Ihr Vorhaben fehlt.",
-    color: "text-red-400",
-    bgColor: "bg-red-400/[0.08]",
-    hoverBg: "group-hover:bg-red-400/[0.15]",
-  },
-  {
-    icon: BrainCircuit,
-    title: "Alles im Kopf behalten",
-    description:
-      "Wer hat angerufen? Welche Rechnung ist offen? Was steht morgen an? Ohne System wächst das Chaos mit jedem Kunden.",
-    color: "text-amber-400",
-    bgColor: "bg-amber-400/[0.08]",
-    hoverBg: "group-hover:bg-amber-400/[0.15]",
-  },
-  {
-    icon: HandCoins,
-    title: "Jeden Tag kostet es Sie Geld",
-    description:
-      "Verpasste Anfragen, doppelte Arbeit, verlorene Zettel — das summiert sich. Eine digitale Lösung spart Ihnen ab dem ersten Tag.",
-    color: "text-[#FFC62C]",
-    bgColor: "bg-[#FFC62C]/[0.08]",
-    hoverBg: "group-hover:bg-[#FFC62C]/[0.15]",
-  },
-  {
-    icon: Timer,
-    title: "In 48h kann sich alles ändern",
-    description:
-      "Beschreiben Sie Ihr Vorhaben — wir kümmern uns um alles Andere. Kein Technik-Stress, kein Risiko. Ab 299 € möglich.",
-    color: "text-emerald-400",
-    bgColor: "bg-emerald-400/[0.08]",
-    hoverBg: "group-hover:bg-emerald-400/[0.15]",
-  },
-];
-
-// ─── Variant C: Job Security — "Was, wenn KI Ihren Job übernimmt?" ──
-
-const SECURITY_REASONS = [
-  {
-    icon: Bot,
-    title: "KI verändert gerade alles",
-    description:
-      "Automatisierung ersetzt Routinejobs — in jeder Branche. Wer jetzt ein eigenes digitales Standbein aufbaut, macht sich unabhängiger.",
+      "Rechnungen werden automatisch erkannt, ausgelesen und für Buchhaltung oder Steuerberater abgelegt. Kein Suchen mehr im März.",
     color: "text-purple-400",
     bgColor: "bg-purple-400/[0.08]",
     hoverBg: "group-hover:bg-purple-400/[0.15]",
   },
-  {
-    icon: ShieldAlert,
-    title: "Nur vom Arbeitgeber abhängig?",
-    description:
-      "Ein Gehalt, eine Einnahmequelle, ein Risiko. Ihre eigene digitale Lösung kann Ihnen ein zweites Standbein geben — neben dem Job.",
-    color: "text-amber-400",
-    bgColor: "bg-amber-400/[0.08]",
-    hoverBg: "group-hover:bg-amber-400/[0.15]",
-  },
-  {
-    icon: Lightbulb,
-    title: "Sie haben bereits eine Idee",
-    description:
-      "Die meisten warten Jahre, bevor sie ihre Idee umsetzen. Mit uns geht das in 48 Stunden — abends beschreiben, am Wochenende online.",
-    color: "text-[#FFC62C]",
-    bgColor: "bg-[#FFC62C]/[0.08]",
-    hoverBg: "group-hover:bg-[#FFC62C]/[0.15]",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Wir kümmern uns um die Technik",
-    description:
-      "Sie brauchen keine Vorkenntnisse. Beschreiben Sie Ihr Vorhaben — wir übernehmen alles. Ab 299 €, neben Ihrem Job machbar.",
-    color: "text-emerald-400",
-    bgColor: "bg-emerald-400/[0.08]",
-    hoverBg: "group-hover:bg-emerald-400/[0.15]",
-  },
 ];
 
-// ─── Variant Configs ─────────────────────────────────────────────
-
-interface UrgencyVariant {
-  badge: string;
-  heading: string;
-  headingHighlight: string;
-  subtext: string;
-  reasons: typeof FOMO_REASONS;
-  cta: string;
-  ctaSub: string;
-}
-
-const VARIANTS: Record<string, UrgencyVariant> = {
-  fomo: {
-    badge: "Warum jetzt starten?",
-    heading: "Ihre Konkurrenz baut bereits.",
-    headingHighlight: "Wann starten Sie?",
-    subtext:
-      "Jede Woche entstehen neue digitale Produkte. Wer jetzt handelt, sichert sich einen Vorsprung — wer wartet, verliert.",
-    reasons: FOMO_REASONS,
-    cta: "Jetzt Idee einreichen",
-    ctaSub: "Kostenlose Einschätzung in 3 Minuten — kein Verkaufsgespräch",
-  },
-  pain: {
-    badge: "Kommt Ihnen das bekannt vor?",
-    heading: "Excel, WhatsApp, Zettel.",
-    headingHighlight: "Es geht auch anders.",
-    subtext:
-      "Als Gründer oder Selbstständiger verbringen Sie zu viel Zeit mit Aufgaben, die eine digitale Lösung für Sie erledigen könnte.",
-    reasons: PAIN_REASONS,
-    cta: "Jetzt Alltag vereinfachen",
-    ctaSub: "Beschreiben Sie Ihre Aufgaben — wir zeigen Ihnen, was möglich ist",
-  },
-  security: {
-    badge: "Die Arbeitswelt verändert sich",
-    heading: "Was, wenn KI Ihren Job übernimmt?",
-    headingHighlight: "Bauen Sie Ihr eigenes Standbein.",
-    subtext:
-      "Immer mehr Aufgaben werden automatisiert. Wer jetzt eine eigene digitale Lösung aufbaut, macht sich unabhängiger — neben dem Job, ohne Risiko.",
-    reasons: SECURITY_REASONS,
-    cta: "Jetzt eigenes Projekt starten",
-    ctaSub: "Ab 299 € — neben dem Job machbar, ohne technische Vorkenntnisse",
-  },
+const COPY = {
+  badge: "Kommt Ihnen das bekannt vor?",
+  heading: "Zu viel Büro, zu wenig Zeit.",
+  headingHighlight: "KI kann einen Teil übernehmen.",
+  subtext:
+    "In vielen Betrieben gehen jede Woche Stunden für Aufgaben drauf, die sich ständig wiederholen. Genau dort hilft KI — ohne dass Sie Ihre Abläufe auf den Kopf stellen.",
+  cta: "Jetzt per WhatsApp anfragen",
+  ctaSub: "Kurze Nachricht genügt — Sie erhalten eine ehrliche Einschätzung",
 };
 
 // ─── Component ───────────────────────────────────────────────────
@@ -210,15 +91,7 @@ function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: str
 export function UrgencySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
-  const { config: abConfig, trackImpression } = useABTest("urgency-section");
-
-  // Determine variant: "fomo" or "pain" (default: pain for Kleingewerbe)
-  const variantId = (abConfig.variantId as string) || "pain";
-  const variant = VARIANTS[variantId] || VARIANTS.pain;
-
-  useEffect(() => {
-    if (visible) trackImpression();
-  }, [visible, trackImpression]);
+  const variant = { ...COPY, reasons: REASONS };
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -271,17 +144,17 @@ export function UrgencySection() {
         <div className={`mx-auto max-w-3xl grid grid-cols-3 gap-4 mb-14 transition-all duration-700 delay-200 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <div className="text-center rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
             <div className="text-3xl font-black text-[#FFC62C]">
-              <AnimatedCounter target={48} suffix="h" />
+              <AnimatedCounter target={30} suffix=" Min." />
             </div>
-            <div className="text-xs text-[#6a6e76] mt-1">Bis zum Go-Live</div>
+            <div className="text-xs text-[#6a6e76] mt-1">Kostenloses Erstgespräch</div>
           </div>
           <div className="text-center rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-            <div className="text-3xl font-black text-emerald-400">Ab 299 €</div>
-            <div className="text-xs text-[#6a6e76] mt-1">Ihre digitale Lösung</div>
+            <div className="text-3xl font-black text-emerald-400">DSGVO</div>
+            <div className="text-xs text-[#6a6e76] mt-1">Von Anfang an mitgedacht</div>
           </div>
           <div className="text-center rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-            <div className="text-3xl font-black text-blue-400">24/7</div>
-            <div className="text-xs text-[#6a6e76] mt-1">Support & Betrieb</div>
+            <div className="text-3xl font-black text-blue-400">1</div>
+            <div className="text-xs text-[#6a6e76] mt-1">Ansprechpartner, Analyse bis Betrieb</div>
           </div>
         </div>
 
@@ -312,12 +185,10 @@ export function UrgencySection() {
 
         {/* CTA */}
         <div className={`mt-14 text-center transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: visible ? "1000ms" : "0ms" }}>
-          <Link href="/onboarding">
-            <Button className="h-14 rounded-xl bg-[#FFC62C] px-8 text-base font-bold text-[#111318] shadow-[0_0_40px_rgba(255,198,44,0.3)] transition-all hover:bg-[#e6b228] hover:shadow-[0_0_50px_rgba(255,198,44,0.4)] hover:scale-[1.02]">
-              {variant.cta}
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </Link>
+          <WhatsAppButton
+            label={variant.cta}
+            className="h-14 rounded-xl bg-[#FFC62C] px-8 text-base font-bold text-[#111318] shadow-[0_0_40px_rgba(255,198,44,0.3)] transition-all hover:bg-[#e6b228] hover:shadow-[0_0_50px_rgba(255,198,44,0.4)] hover:scale-[1.02]"
+          />
           <p className="mt-4 text-sm text-[#6a6e76]">
             {variant.ctaSub}
           </p>

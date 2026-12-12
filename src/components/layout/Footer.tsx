@@ -1,25 +1,25 @@
 import Link from "next/link";
 import { FOOTER_SECTIONS, SITE_CONFIG } from "@/lib/constants";
 import { LogoIcon } from "@/components/layout/LogoIcon";
-import { CookieSettingsLink } from "@/components/consent/CookieSettingsLink";
 
 export function Footer() {
   return (
     <footer className="border-t bg-muted/30">
       <div className="container mx-auto px-4 py-12 md:px-6 lg:py-16">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand */}
           <div className="space-y-3">
-            <Link href="/" className="flex items-center gap-2">
+            <Link href="/de/" className="flex items-center gap-2">
               <LogoIcon className="h-7 w-7" />
               <span className="text-sm font-semibold tracking-tight text-foreground">
                 nanachimi<span className="text-[#FFC62C] font-bold">.digital</span>
               </span>
             </Link>
             <p className="text-sm text-muted-foreground">
-              Digitale Lösungen, die schnell live gehen.
+              KI-Automatisierung für Kleingewerbe in Karlsruhe, Rastatt,
+              Ettlingen, Baden-Baden und Kehl.
               <br />
-              Von der Idee bis zum laufenden Betrieb.
+              Forward Deployed Engineer (Freelance) für KI-Projekte.
             </p>
             <p className="text-sm text-muted-foreground">
               {SITE_CONFIG.location}
@@ -52,9 +52,6 @@ export function Footer() {
             &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. Alle Rechte
             vorbehalten.
           </p>
-          <div className="flex justify-center">
-            <CookieSettingsLink />
-          </div>
         </div>
       </div>
     </footer>

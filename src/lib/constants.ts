@@ -2,134 +2,101 @@ export const SITE_CONFIG = {
   name: "NanaChimi Digital",
   url: "https://nanachimi.digital",
   description:
-    "Wir bauen Web- und Mobile-Apps, die schnell live gehen. Vom Onboarding bis zur ersten Live-Version in 48 Stunden.",
+    "KI-Automatisierung für Kleingewerbe in Karlsruhe, Rastatt, Ettlingen, Baden-Baden und Kehl. Weniger Routinearbeit, mehr Zeit für Ihre Kunden — von der Analyse bis zum laufenden Betrieb.",
   contactEmail: "info@nanachimi.digital",
   founder: "Achille Nana Chimi",
   location: "67227 Frankenthal, Deutschland",
+  /** Full postal address for Impressum (§ 5 DDG requires a street address). */
+  // TODO(owner): replace the placeholder street — launch-readiness test fails until then.
+  address: {
+    street: "[Straße und Hausnummer]",
+    postalCode: "67227",
+    city: "Frankenthal (Pfalz)",
+    country: "Deutschland",
+  },
+  /**
+   * WhatsApp number in international format, digits only (no +, no spaces),
+   * e.g. "4917612345678". Used for all "Projekt starten" CTAs.
+   * TODO(owner): set the real number — the e2e test fails while this is a placeholder.
+   */
+  whatsappNumber: "49XXXXXXXXXXX",
 } as const;
 
+/** First year of professional experience (B.Sc. and Accenture, 2015). */
+export const CAREER_START_YEAR = 2015;
+
+/**
+ * Years of experience = year of the build − 2015. The site is static, so the
+ * number changes with the first deployment of each new year.
+ */
+export const YEARS_OF_EXPERIENCE =
+  Number(process.env.BUILD_YEAR ?? new Date().getFullYear()) - CAREER_START_YEAR;
+
+/** Cities served — used in copy, the /region page and structured data. */
+export const REGION_CITIES = [
+  "Karlsruhe",
+  "Rastatt",
+  "Ettlingen",
+  "Baden-Baden",
+  "Kehl",
+] as const;
+
+export const REGION_LABEL = "Karlsruhe & Mittelbaden";
+
+export const WHATSAPP_DEFAULT_MESSAGE =
+  "Hallo, ich möchte Abläufe in meinem Betrieb mit KI vereinfachen. Können wir kurz sprechen?";
+
+export function whatsappLink(message: string = WHATSAPP_DEFAULT_MESSAGE): string {
+  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
 export const NAV_ITEMS = [
-  { label: "Leistungen", href: "/leistungen" },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Über mich", href: "/ueber-mich" },
-  { label: "Kontakt", href: "/kontakt" },
+  { label: "Leistungen", href: "/de/leistungen" },
+  { label: "Referenzen", href: "/de/portfolio" },
+  { label: "Artikel", href: "/de/artikel" },
+  { label: "Über mich", href: "/de/ueber-mich" },
+  { label: "Kontakt", href: "/de/kontakt" },
 ] as const;
 
 export const FOOTER_SECTIONS = [
   {
     title: "Leistungen",
     links: [
-      { label: "In 48h online", href: "/leistungen/48h-mvp" },
-      { label: "Individuelle Lösung", href: "/leistungen/individuelle-loesung" },
-      { label: "Betrieb & Wartung", href: "/leistungen/betrieb-und-wartung" },
+      { label: "Forward Deployed Engineer", href: "/de/leistungen/#fde" },
+      { label: "KI-Beratung & Entwicklung", href: "/de/leistungen/#beratung" },
+      { label: "Integration & LLM", href: "/de/leistungen/#integration" },
+      { label: "QES & Digitales Postfach", href: "/de/leistungen/#qes" },
+      { label: "DSGVO & AI Act", href: "/de/leistungen/#dsgvo" },
+      { label: "KI für Kleingewerbe", href: "/de/leistungen/#kleingewerbe" },
+      { label: "Projekt anfragen", href: "/de/leistungen/#projekt" },
     ],
   },
   {
     title: "Unternehmen",
     links: [
-      { label: "Portfolio", href: "/portfolio" },
-      { label: "Kontakt", href: "/kontakt" },
-      { label: "Affiliate-Programm", href: "/affiliates" },
+      { label: "Region", href: "/de/region" },
+      { label: "Referenzen", href: "/de/portfolio" },
+      { label: "Über mich", href: "/de/ueber-mich" },
+      { label: "Kontakt", href: "/de/kontakt" },
+    ],
+  },
+  {
+    title: "Profil & Wissen",
+    links: [
+      { label: "Artikel", href: "/de/artikel" },
+      { label: "FDE — English", href: "/en/forward-deployed-engineer" },
+      { label: "FDE — Français", href: "/fr/forward-deployed-engineer" },
     ],
   },
   {
     title: "Rechtliches",
     links: [
-      { label: "Impressum", href: "/impressum" },
-      { label: "Datenschutz", href: "/datenschutz" },
-      { label: "AGB", href: "/agb" },
+      { label: "Impressum", href: "/de/impressum" },
+      { label: "Datenschutz", href: "/de/datenschutz" },
+      { label: "AGB", href: "/de/agb" },
     ],
   },
 ] as const;
-
-export const ZAHLUNGSBEDINGUNGEN = {
-  methode: "Überweisung",
-  tranchen: [
-    { prozent: 15, label: "Vor Projektstart" },
-    { prozent: 35, label: "Nach MVP-Lieferung" },
-    { prozent: 50, label: "Vor Go-Live / Vor Übergabe" },
-  ],
-} as const;
-
-export const BETRIEB_UND_WARTUNG = {
-  inkludiertMonate: 1,
-  hinweisAbo: "Danach optional als Abo buchbar.",
-  pakete: [
-    { monate: 3, preisProMonat: 69, label: "3 Monate" },
-    { monate: 6, preisProMonat: 49, label: "6 Monate" },
-    { monate: 12, preisProMonat: 29, label: "12 Monate" },
-  ],
-  hinweis:
-    "1 Monat Betrieb & Wartung (Monitoring, Updates, Bugfixes) ist im Festpreis enthalten. Danach optional als Abo buchbar: ab 29 €/Monat.",
-  hinweisOhne:
-    "1 Monat Betrieb & Wartung nach dem Start inklusive. Danach eigenverantwortlicher Betrieb.",
-} as const;
-
-export const BANKVERBINDUNG = {
-  kontoinhaber: "Achille Nana Chimi",
-  iban: "DE89 3704 0044 0532 0130 00",
-  bic: "COBADEFFXXX",
-  bank: "Commerzbank",
-} as const;
-
-export const PAYMENT_DISCOUNTS = {
-  full:      { percent: 100, discount: 0.12, label: "Sofort komplett zahlen", badgeLabel: "12% Rabatt" },
-  half:      { percent: 50,  discount: 0.05, label: "50% Anzahlung",         badgeLabel: "5% Rabatt" },
-  tranche_1: { percent: 15,  discount: 0,    label: "15% Anzahlung",         badgeLabel: "" },
-} as const;
-
-export type PaymentType = keyof typeof PAYMENT_DISCOUNTS;
-
-/**
- * Cap total combined discount (promo + payment-time) at 50 % to protect
- * margins against aggressive campaigns combined with Vollzahlung.
- *
- * Must match promo.ts `MAX_TOTAL_DISCOUNT` — kept as a local const so
- * constants.ts doesn't pull the promo lib into edge runtime.
- */
-export const MAX_TOTAL_DISCOUNT_PCT = 0.5;
-
-/**
- * Calculate the three payment options for an Angebot, optionally stacking
- * an additional promo code discount on top of the payment-time discount.
- *
- * Stacking rule (validated with founder): **additive** — a 25 % promo plus
- * the 12 % Vollzahlung bonus yields 37 %, clamped at MAX_TOTAL_DISCOUNT_PCT.
- */
-export function calculatePaymentOptions(
-  festpreis: number,
-  promoDiscount: number = 0,
-) {
-  const safePromo = Math.max(0, Math.min(promoDiscount, MAX_TOTAL_DISCOUNT_PCT));
-  return Object.entries(PAYMENT_DISCOUNTS).map(([type, config]) => {
-    const rawTotalPct = safePromo + config.discount;
-    const totalPct = Math.min(rawTotalPct, MAX_TOTAL_DISCOUNT_PCT);
-    const clamped = rawTotalPct > MAX_TOTAL_DISCOUNT_PCT;
-
-    const discountedTotal = Math.round(festpreis * (1 - totalPct));
-    const amount = Math.round(discountedTotal * (config.percent / 100));
-    const discountAmount = festpreis - discountedTotal;
-    // Breakdown (informational only — displayed separately in AngebotPricing).
-    const promoAmount = Math.round(festpreis * safePromo);
-    const paymentDiscountAmount = discountAmount - promoAmount;
-
-    return {
-      type: type as PaymentType,
-      amount,
-      discount: discountAmount,
-      discountPercent: Math.round(totalPct * 100),
-      promoDiscount: safePromo,
-      promoDiscountAmount: promoAmount,
-      paymentDiscountPercent: Math.round(config.discount * 100),
-      paymentDiscountAmount,
-      clamped,
-      label: config.label,
-      badgeLabel: config.badgeLabel,
-      festpreisOriginal: festpreis,
-      festpreisDiscounted: discountedTotal,
-    };
-  });
-}
 
 export const TRUST_SIGNALS = [
   { label: "Ex-Accenture", description: "Consultant" },
@@ -137,5 +104,5 @@ export const TRUST_SIGNALS = [
   { label: "ISTQB", description: "Foundation + Automation" },
   { label: "CKAD", description: "Kubernetes zertifiziert" },
   { label: "MBA", description: "FOM (laufend)" },
-  { label: "10+ Jahre", description: "Verteilte Systeme" },
+  { label: `${YEARS_OF_EXPERIENCE}+ Jahre`, description: "Verteilte Systeme" },
 ] as const;

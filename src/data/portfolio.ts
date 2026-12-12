@@ -2,6 +2,76 @@ import { PortfolioProject } from "@/lib/types";
 
 export const portfolioProjects: PortfolioProject[] = [
   {
+    slug: "zoomlupe",
+    name: "Zoomlupe",
+    tagline: "Wissenschaftsposter für Kinder mit Animation per QR-Code",
+    description:
+      "Eigenes Produkt: Lernposter für Kinder ab 2 Jahren zu Weltall, Erde, Tieren, Körper und Maschinen. Familien und Schulen drucken die Poster selbst aus; ein QR-Code auf jedem Poster öffnet eine vertonte Animation, die den Inhalt kindgerecht erklärt. Dreisprachig auf Deutsch, Französisch und Englisch.",
+    brandColor: "#1C4F74",
+    brandColorSecondary: "#B5412E",
+    imageUrl: "/portfolio/zoomlupe-cover.png",
+    techStack: ["Astro", "TypeScript", "Cloudflare", "Stripe", "PDF-Generierung"],
+    features: [
+      "16 Poster in fünf Themenbereichen, filterbar nach Alter und Thema",
+      "QR-Code auf jedem Poster führt zur passenden Animation",
+      "Vertonte Animationen in drei Sprachen",
+      "Druckfertige PDFs für zu Hause und für die Schule",
+      "Eigene Websites für Deutschland, Frankreich und den englischsprachigen Raum",
+      "Online-Zahlung und automatisierte Auslieferung",
+    ],
+    status: "live",
+    statusLabel: "Live",
+    role: "Konzept, Entwicklung und Betrieb",
+    liveUrl: "https://zoomlupe.de",
+    projectType: "own",
+  },
+  {
+    slug: "losmach",
+    name: "LosMach",
+    tagline: "Online-Vermietung von Garten-, Bau- und Eventmaschinen",
+    description:
+      "Eigenes Produkt aus der Region: eine Vermietplattform für Maschinen in Rastatt-Wintersdorf. Kunden sehen Verfügbarkeit und Preis sofort und reservieren online; im Hintergrund laufen Verträge, Rechnungen, Übergabe, Rückgabe und Lieferung in einem eigenen Verwaltungsbereich zusammen. Über eine offene Schnittstelle können auch Partner und KI-Assistenten Buchungen anfragen.",
+    brandColor: "#15803D",
+    brandColorSecondary: "#4ADE80",
+    imageUrl: "/portfolio/losmach-cover.png",
+    techStack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Hono", "Docker"],
+    features: [
+      "Online-Reservierung mit sofortiger Preis- und Verfügbarkeitsanzeige",
+      "Automatische Preisberechnung nach Starttag und Mietdauer",
+      "Verwaltungsbereich für Reservierungen, Verträge, Rechnungen und Übergaben",
+      "Lieferung mit entfernungsabhängigem Preis",
+      "Kundenkonto mit Anmeldung per E-Mail-Link",
+      "REST-Schnittstelle und MCP-Server für Partner und KI-Assistenten",
+    ],
+    status: "development",
+    statusLabel: "In Entwicklung",
+    role: "Konzept, Entwicklung und Betrieb",
+    projectType: "own",
+  },
+  {
+    slug: "kolekado",
+    name: "Kolekado",
+    tagline: "Gruppengeschenke: gemeinsam für ein konkretes Geschenk zusammenlegen",
+    description:
+      "Eigenes Produkt für Deutschland und Frankreich: Wer Geburtstag, Hochzeit oder ein anderes Ereignis feiert, wählt ein Geschenk aus dem Katalog der Partnershops oder einen freien Wunsch und teilt den Link. Freunde beteiligen sich ohne Konto mit einem freien Betrag. Ist das Ziel erreicht, wird das Geschenk bestellt und geliefert; das Geld fließt nur in das Geschenk, nicht in eine freie Kasse. Wird das Ziel verfehlt, gibt es je nach gewähltem Modus eine Erstattung, ein günstigeres Geschenk oder einen Gutschein.",
+    brandColor: "#C2412B",
+    brandColorSecondary: "#2B1A3D",
+    imageUrl: "/portfolio/kolekado-cover.png",
+    techStack: ["React", "TypeScript", "Hono", "Cloudflare Workers", "PostgreSQL", "Stripe Connect"],
+    features: [
+      "Sammlungen für jeden Anlass mit einem oder mehreren Wünschen",
+      "Teilnahme ohne Konto per Karte, Apple Pay, Google Pay oder PayPal",
+      "Katalog mit Partnershops, Bestellung und Lieferung an die beschenkte Person",
+      "Modus „Alles oder nichts“ mit automatischer Erstattung",
+      "Bereich für Partnershops mit Produktverwaltung, Bestellungen und Auszahlungen",
+      "Dreisprachig auf eigenen Domains für Deutschland, Frankreich und international",
+    ],
+    status: "development",
+    statusLabel: "In Entwicklung",
+    role: "Konzept, Entwicklung und Betrieb",
+    projectType: "own",
+  },
+  {
     slug: "cerebra",
     name: "Cerebra",
     tagline: "KI-gestütztes Wissensmanagement mit RAG und Fine-Tuned Models",
@@ -111,7 +181,7 @@ export const portfolioProjects: PortfolioProject[] = [
     tagline: "Verwaltungsplattform für Finanzgenossenschaften",
     projectType: "client",
     description:
-      "SaaS-Plattform für die Verwaltung von Finanzgenossenschaften — Mitgliederverwaltung, Transaktionen und Compliance. Die einzige Plattform im Portfolio mit einer Live-Beta-Version.",
+      "SaaS-Plattform für die Verwaltung von Finanzgenossenschaften — Mitgliederverwaltung, Transaktionen und Compliance.",
     brandColor: "#1976D2",
     imageUrl: "/portfolio/credilis-cover.png",
     techStack: ["Angular", "Material Design", "Java", "PostgreSQL", "Neo4J"],
@@ -121,15 +191,13 @@ export const portfolioProjects: PortfolioProject[] = [
       "Compliance- und Berichtsfunktionen",
       "Material Design 3 Oberfläche",
       "Rollenbasierte Zugriffskontrolle",
-      "Live-Beta verfügbar",
     ],
     status: "beta",
     statusLabel: "Beta",
     role: "End-to-End Verantwortung",
-    liveUrl: "https://devcredilis.nanachimi.digital",
   },
 ];
 
 export const featuredProjects = portfolioProjects.filter((p) =>
-  ["makkala", "credilis", "movovia"].includes(p.slug)
+  ["zoomlupe", "credilis", "makkala"].includes(p.slug)
 );

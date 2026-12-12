@@ -1,30 +1,17 @@
-import { withSentryConfig } from "@sentry/nextjs";
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "standalone",
-  experimental: {
-    instrumentationHook: true,
+  // Fully static site — deployed as static assets on Cloudflare.
+  output: "export",
+  trailingSlash: true,
+  // Year of the build, inlined into server and client code alike (see
+  // YEARS_OF_EXPERIENCE in src/lib/constants.ts).
+  env: {
+    BUILD_YEAR: String(new Date().getFullYear()),
   },
   images: {
-    formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "i.pravatar.cc",
-      },
-    ],
+    // No image optimization server in a static export.
+    unoptimized: true,
   },
 };
 
-export default withSentryConfig(nextConfig, {
-  // Suppress source map upload warnings when SENTRY_AUTH_TOKEN is not set
-  silent: !process.env.SENTRY_AUTH_TOKEN,
-  // Upload source maps only when auth token is available
-  org: process.env.SENTRY_ORG,
-  project: process.env.SENTRY_PROJECT,
-  // Disable source map upload if no auth token (dev/CI without Sentry)
-  ...(process.env.SENTRY_AUTH_TOKEN
-    ? {}
-    : { disableServerWebpackPlugin: true, disableClientWebpackPlugin: true }),
-});
+export default nextConfig;

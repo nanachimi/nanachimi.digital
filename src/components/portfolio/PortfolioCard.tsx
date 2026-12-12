@@ -10,7 +10,7 @@ interface PortfolioCardProps {
 export function PortfolioCard({ project }: PortfolioCardProps) {
   return (
     <Link
-      href={`/portfolio/${project.slug}`}
+      href={`/de/portfolio/${project.slug}`}
       className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] transition-all hover:border-white/[0.15] hover:-translate-y-1"
     >
       {/* Image / Brand color header */}

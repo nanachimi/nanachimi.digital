@@ -3,10 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { useEffect, useState, useMemo } from "react";
-import { useABTest } from "@/components/ab/ABProvider";
-import { HERO_VARIANTS } from "@/data/hero-variants";
+import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { WhatsAppButton } from "@/components/cta/WhatsAppButton";
+import { REGION_LABEL, YEARS_OF_EXPERIENCE } from "@/lib/constants";
 
 function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: string }) {
   const [count, setCount] = useState(0);
@@ -383,18 +383,8 @@ const CHAOS_COMPONENTS: Record<ChaosVariant, () => React.JSX.Element> = {
 
 function ChaosToOrderAnimation() {
   const [phase, setPhase] = useState<"chaos" | "transition" | "order">("chaos");
-  const { config: animConfig, trackImpression } = useABTest("hero-animation");
-
-  const chaosVariant: ChaosVariant = useMemo(() => {
-    const v = animConfig.variantId as ChaosVariant | undefined;
-    return v && v in CHAOS_COMPONENTS ? v : "alltag";
-  }, [animConfig.variantId]);
-
+  const chaosVariant: ChaosVariant = "alltag";
   const ChaosContent = CHAOS_COMPONENTS[chaosVariant];
-
-  useEffect(() => {
-    trackImpression();
-  }, [trackImpression]);
 
   useEffect(() => {
     const cycle = () => {
@@ -499,7 +489,7 @@ function ChaosToOrderAnimation() {
         {/* Bottom summary */}
         <div className="absolute bottom-0 left-0 right-0 rounded-xl bg-emerald-400/[0.08] border border-emerald-400/20 p-3 text-center">
           <p className="text-xs text-emerald-400 font-semibold">
-            ✨ Alles läuft — auch ohne Sie. In 48h online.
+            ✨ Routine erledigt sich — Sie behalten den Überblick.
           </p>
         </div>
       </div>
@@ -508,21 +498,6 @@ function ChaosToOrderAnimation() {
 }
 
 export function Hero() {
-  const { config: abConfig, trackImpression, trackConversion } = useABTest("hero-messaging");
-
-  // Determine which variant to show based on A/B config
-  const variant = useMemo(() => {
-    const variantId = abConfig.variantId;
-    if (variantId) {
-      return HERO_VARIANTS.find((v) => v.id === variantId) ?? HERO_VARIANTS[0];
-    }
-    // Default: first variant (automatisierung)
-    return HERO_VARIANTS[0];
-  }, [abConfig.variantId]);
-
-  useEffect(() => {
-    trackImpression();
-  }, [trackImpression]);
 
   return (
     <section className="relative flex items-start pt-[130px] md:pt-[140px] lg:pt-[130px] pb-[125px] overflow-hidden bg-[#111318]">
@@ -557,37 +532,35 @@ export function Hero() {
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#FFC62C]" />
               </span>
               <span className="text-sm font-medium text-[#FFC62C]">
-                Verfügbar für neue Projekte
+                KI-Automatisierung für Kleingewerbe · {REGION_LABEL}
               </span>
             </div>
 
             <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl md:text-6xl !leading-[1.05]">
-              {variant.headline}
+              Weniger Büroarbeit.{" "}
+              <span className="text-[#FFC62C]">Mehr Zeit für Ihren Betrieb.</span>
             </h1>
 
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-[#8B8F97] md:text-xl">
-              {variant.subheadline}
+              Angebote, E-Mails, Belege, Kundenanfragen: Wir lassen KI die
+              Routine erledigen — damit Sie und Ihr Team sich auf die Arbeit
+              konzentrieren, die wirklich zählt. Von der Analyse bis zum
+              laufenden Betrieb, alles aus einer Hand.
             </p>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Button
-                asChild
-                size="lg"
+              <WhatsAppButton
+                label="Projekt starten"
                 className="h-14 px-8 text-base font-bold bg-[#FFC62C] text-[#111318] hover:bg-[#e6b228] rounded-xl shadow-[0_0_30px_rgba(255,198,44,0.3)] hover:shadow-[0_0_40px_rgba(255,198,44,0.4)] transition-all"
-              >
-                <Link href={variant.primaryCta.href} onClick={() => trackConversion("hero_cta_click")}>
-                  {variant.primaryCta.label}
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
+              />
               <Button
                 asChild
                 size="lg"
                 variant="ghost"
                 className="h-14 px-8 text-base text-[#8B8F97] hover:text-white hover:bg-white/5 rounded-xl"
               >
-                <Link href={variant.secondaryCta.href}>
-                  {variant.secondaryCta.label}
+                <Link href="/de/kontakt#termin">
+                  Kostenloses Erstgespräch buchen
                   <ArrowUpRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
@@ -596,8 +569,8 @@ export function Hero() {
             {/* Trust signals inline */}
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#6a6e76]">
               <span>✓ Keine technischen Kenntnisse nötig</span>
-              <span>✓ Alles aus einer Hand</span>
-              <span>✓ Kostenlos & unverbindlich</span>
+              <span>✓ Klares Angebot vorab</span>
+              <span>✓ Erstgespräch kostenlos</span>
             </div>
           </div>
 
@@ -611,25 +584,21 @@ export function Hero() {
             <div className="mt-6 grid grid-cols-3 gap-3">
               <div className="rounded-xl border border-white/10 bg-[#1a1d24]/90 backdrop-blur-sm px-5 py-3 shadow-lg text-center">
                 <div className="text-2xl font-black text-[#FFC62C]">
-                  <AnimatedCounter target={10} suffix="+" />
+                  <AnimatedCounter target={YEARS_OF_EXPERIENCE} suffix="+" />
                 </div>
                 <div className="text-xs text-[#5a5e66]">Jahre Erfahrung</div>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-[#1a1d24]/90 backdrop-blur-sm px-5 py-3 shadow-lg text-center">
                 <div className="text-2xl font-black text-[#FFC62C]">
-                  {variant.middleStat?.animated ? (
-                    <AnimatedCounter target={variant.middleStat.animated.target} suffix={variant.middleStat.animated.suffix} />
-                  ) : (
-                    variant.middleStat?.value || "Ab 299 €"
-                  )}
+                  DSGVO
                 </div>
-                <div className="text-xs text-[#5a5e66]">{variant.middleStat?.label || "Ihre Lösung"}</div>
+                <div className="text-xs text-[#5a5e66]">Von Anfang an mitgedacht</div>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-[#1a1d24]/90 backdrop-blur-sm px-5 py-3 shadow-lg text-center">
-                <div className="text-2xl font-black text-[#FFC62C]">24/7</div>
-                <div className="text-xs text-[#5a5e66]">Support</div>
+                <div className="text-2xl font-black text-[#FFC62C]">1</div>
+                <div className="text-xs text-[#5a5e66]">Ansprechpartner, Analyse bis Betrieb</div>
               </div>
             </div>
           </div>

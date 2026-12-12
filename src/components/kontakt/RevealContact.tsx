@@ -8,9 +8,11 @@ interface RevealContactProps {
   /** Base64-encoded value to prevent bot scraping from HTML source */
   encoded: string;
   label: string;
+  /** Text of the reveal button; defaults to "<label> anzeigen" (German). */
+  revealLabel?: string;
 }
 
-export default function RevealContact({ type, encoded, label }: RevealContactProps) {
+export default function RevealContact({ type, encoded, label, revealLabel }: RevealContactProps) {
   const [revealed, setRevealed] = useState(false);
 
   const icon = type === "email" ? Mail : Phone;
@@ -49,7 +51,7 @@ export default function RevealContact({ type, encoded, label }: RevealContactPro
             onClick={handleReveal}
             className="text-sm font-medium text-[#FFC62C] hover:text-[#e6b228] transition-colors cursor-pointer"
           >
-            {label} anzeigen
+            {revealLabel ?? `${label} anzeigen`}
           </button>
         )}
       </div>

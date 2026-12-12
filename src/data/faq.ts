@@ -2,48 +2,43 @@ import { FAQItem } from "@/lib/types";
 
 export const faqItems: FAQItem[] = [
   {
-    question: "Wie funktioniert das 48-Stunden-Versprechen?",
+    question: "Was bedeutet KI-Automatisierung für einen kleinen Betrieb konkret?",
     answer:
-      "Das 48h Go-Live gilt für ausgewählte MVP-Projekte mit klar definiertem Scope. Voraussetzung ist ein abgestimmtes Briefing und Entscheidungsbereitschaft. Komplexe Projekte mit offenem Scope benötigen mehr Zeit — dafür bieten wir die individuelle App-Entwicklung an.",
+      "KI übernimmt Aufgaben, die sich ständig wiederholen und heute von Hand erledigt werden: Anfragen sortieren und Antworten vorbereiten, Angebote aus Stichpunkten erstellen, Belege auslesen und ablegen oder häufige Kundenfragen beantworten. Sie prüfen das Ergebnis und geben frei — die Routinearbeit fällt weg.",
   },
   {
-    question: "Welche Technologien werden eingesetzt?",
+    question: "Brauche ich technische Kenntnisse?",
     answer:
-      "Wir binden uns nicht an eine einzige Technologie — für jedes Projekt wählen wir die beste Lösung. Unser Kern-Stack umfasst Spring Boot und Java für robuste Backend-Systeme, Angular und Next.js (besonders bei SEO-relevanten Projekten) im Frontend, PostgreSQL, MongoDB und Neo4J als Datenbanken, sowie Docker und Kubernetes für Containerisierung und Orchestrierung.",
+      "Nein. Sie beschreiben, welche Aufgaben Sie Zeit kosten. Wir kümmern uns um Auswahl, Einrichtung, Tests und Betrieb und weisen Sie und Ihr Team verständlich ein.",
   },
   {
-    question: "Was kostet ein Projekt?",
+    question: "Was kostet das?",
     answer:
-      "Das hängt vom Umfang ab. Über unser Onboarding-Tool erhalten Sie in wenigen Minuten eine grobe Aufwandsschätzung. Der finale Preis wird nach einem persönlichen Gespräch festgelegt. Transparenz ist uns wichtig — Sie wissen immer, wofür Sie zahlen.",
+      "Das Erstgespräch (30 Minuten) ist kostenlos. Danach erhalten Sie ein klares Angebot für die Umsetzung — die Kosten hängen davon ab, welche Aufgaben automatisiert werden und welche Programme beteiligt sind. Wenn Sie schon einen Budgetrahmen haben, nennen Sie ihn gern direkt in der Projektanfrage.",
   },
   {
-    question: "Arbeiten Sie alleine oder im Team?",
+    question: "Muss ich meine Programme wechseln?",
     answer:
-      "NanaChimi Digital ist ein inhabergeführtes Unternehmen. Ich verantworte Projekte end-to-end — von der Architektur über die Entwicklung bis zum Deployment und Monitoring. Weniger Overhead bedeutet schnellere Ergebnisse: Sie sprechen direkt mit dem Entwickler — keine Projektmanager, keine Übergaben, keine Missverständnisse. Bei Bedarf arbeite ich mit spezialisierten Partnern zusammen.",
+      "In der Regel nicht. Wir bauen die Automatisierung um die Werkzeuge herum, die Sie bereits nutzen — zum Beispiel Ihr E-Mail-Postfach, Ihre Buchhaltungs- oder Angebotssoftware.",
   },
   {
-    question: "Was passiert, wenn Sie ausfallen?",
+    question: "Wie steht es um den Datenschutz?",
     answer:
-      "Code, Dokumentation und Infrastruktur sind so aufgebaut, dass jeder qualifizierte Entwickler sofort übernehmen kann. Kein Vendor-Lock-in, keine proprietären Tools. Ihr Projekt gehört Ihnen — vollständig.",
+      "Datenschutz ist von Anfang an Teil der Planung. Wir klären vorab, welche Daten verarbeitet werden, wählen passende Anbieter aus und richten alles so ein, dass es zur DSGVO passt. Sensible Daten verlassen Ihren Betrieb nur, wenn es nötig und vertraglich abgesichert ist.",
   },
   {
-    question: "Wie sicher ist meine App?",
+    question: "Was passiert, wenn die KI einen Fehler macht?",
     answer:
-      "Sicherheit hat höchste Priorität. Encryption in transit und at rest: HTTPS, verschlüsselte Datenbanken und verschlüsselte Dateien. Dazu automatisierte Tests, CI/CD-Pipelines und Monitoring als Standard — dieselben Prinzipien, die ich bei SAP, BAMF und Commerzbank eingesetzt habe.",
+      "Deshalb geben Sie wichtige Schritte selbst frei: Die KI bereitet vor, Sie entscheiden. Unklare Fälle werden an Sie weitergeleitet statt geraten. Mit der Betreuung überwachen wir die Ergebnisse und bessern nach.",
   },
   {
-    question: "Was passiert nach dem Go-Live?",
+    question: "Für welche Region bieten Sie das an?",
     answer:
-      "1 Monat Betrieb und Wartung nach Go-Live ist im Festpreis inkludiert — inkl. 24/7 Uptime-Monitoring, Security-Updates, Performance-Optimierung und Incident Response. Danach können Sie ein optionales B&W-Abo buchen: 3 Monate für 69€/Monat, 6 Monate für 49€/Monat oder 12 Monate für 29€/Monat.",
+      "Wir arbeiten mit Betrieben in Karlsruhe, Rastatt, Ettlingen, Baden-Baden, Kehl und Umgebung. Gespräche finden per Video statt, auf Wunsch auch vor Ort.",
   },
   {
-    question: "Wie läuft das Onboarding ab?",
+    question: "Wie schnell sehe ich Ergebnisse?",
     answer:
-      "Über unser Online-Tool können Sie in wenigen Minuten Ihre Projektanforderungen eingeben. Sie erhalten sofort eine grobe Aufwandsschätzung und können direkt einen kostenlosen Beratungstermin buchen. Kein Verkaufsgespräch — sondern ein fachliches Erstgespräch.",
-  },
-  {
-    question: "Kann ich auch nur eine Beratung buchen?",
-    answer:
-      "Selbstverständlich. Der Beratungstermin ist kostenlos und unverbindlich. Wir besprechen Ihre Idee, schätzen den Aufwand realistisch ein und klären, ob und wie eine Zusammenarbeit sinnvoll ist.",
+      "Eine einzelne, klar umrissene Automatisierung ist oft innerhalb weniger Tage eingerichtet. Wie lange es konkret dauert, erfahren Sie im Erstgespräch.",
   },
 ];

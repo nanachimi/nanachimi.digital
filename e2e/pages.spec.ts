@@ -1,130 +1,214 @@
 import { test, expect } from "@playwright/test";
-import { dismissBanners } from "./helpers/onboarding";
 
-test.describe("Portfolio Pages", () => {
-  test("portfolio index renders project cards", async ({ page }) => {
-    await page.goto("/portfolio");
-    await dismissBanners(page);
+const PAGES = [
+  { path: "/de/", h1: /Weniger Büroarbeit/ },
+  { path: "/de/leistungen/", h1: /KI-Beratung, Entwicklung & Integration/ },
+  { path: "/de/leistungen/erstgespraech/", h1: /Kostenloses Erstgespräch/ },
+  { path: "/de/leistungen/ki-automatisierung/", h1: /KI-Automatisierung/ },
+  { path: "/de/leistungen/ki-assistent/", h1: /KI-Assistent/ },
+  { path: "/de/leistungen/betrieb-und-wartung/", h1: /Betrieb/ },
+  { path: "/de/region/", h1: /Karlsruhe/ },
+  { path: "/de/kontakt/", h1: /sprechen/ },
+  { path: "/de/ueber-mich/", h1: /Achille Nana Chimi/ },
+  { path: "/de/portfolio/", h1: /./ },
+  { path: "/de/impressum/", h1: /Impressum/ },
+  { path: "/de/datenschutz/", h1: /Datenschutz/ },
+  { path: "/de/agb/", h1: /Geschäftsbedingungen/ },
+  { path: "/de/artikel/", h1: /Artikel/ },
+  { path: "/de/artikel/was-ist-ein-forward-deployed-engineer/", h1: /Forward Deployed Engineer/ },
+];
 
-    // Page heading
-    await expect(page.locator("h1").first()).toBeVisible();
+/** French and English pages (FDE page and articles). */
+const INTL_PAGES = [
+  { path: "/en/forward-deployed-engineer/", h1: /Forward Deployed Engineer/, lang: "en" },
+  { path: "/fr/forward-deployed-engineer/", h1: /Forward Deployed Engineer/, lang: "fr" },
+  { path: "/en/articles/", h1: /Articles/, lang: "en" },
+  { path: "/fr/articles/", h1: /Articles/, lang: "fr" },
+  { path: "/en/articles/what-is-a-forward-deployed-engineer/", h1: /Forward Deployed Engineer/, lang: "en" },
+  { path: "/fr/articles/qu-est-ce-qu-un-forward-deployed-engineer/", h1: /Forward Deployed Engineer/, lang: "fr" },
+];
 
-    // At least one project card (link to portfolio detail)
-    const projectLinks = page.locator("a[href*='/portfolio/']");
-    const count = await projectLinks.count();
-    expect(count).toBeGreaterThan(0);
+for (const { path, h1 } of PAGES) {
+  test(`${path} renders without errors`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("h1").first()).toHaveText(h1);
+    await expect(page).toHaveTitle(/.+/);
+    expect(errors).toEqual([]);
   });
+}
 
-  test("clicking a project navigates to detail page", async ({ page }) => {
-    await page.goto("/portfolio");
-    await dismissBanners(page);
-
-    const firstProject = page.locator("a[href*='/portfolio/']").first();
-    const href = await firstProject.getAttribute("href");
-    expect(href).toBeTruthy();
-
-    await firstProject.scrollIntoViewIfNeeded();
-    await Promise.all([
-      page.waitForURL(new RegExp(href!), { timeout: 10_000 }),
-      firstProject.click({ force: true }),
-    ]);
-
-    // Detail page should have content
-    await expect(page.locator("main")).not.toBeEmpty();
+for (const { path, h1, lang } of INTL_PAGES) {
+  test(`${path} renders in ${lang}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await expect(page.locator("h1").first()).toHaveText(h1);
+    expect(errors).toEqual([]);
   });
+}
 
-  test("portfolio page has CTASection", async ({ page }) => {
-    await page.goto("/portfolio");
-    await dismissBanners(page);
-
-    // Look for the CTA section at the bottom
-    const ctaLink = page
-      .locator("a", { hasText: /Jetzt starten|Projekt starten/i })
-      .last();
-    if (await ctaLink.isVisible().catch(() => false)) {
-      await expect(ctaLink).toHaveAttribute("href", /\/onboarding/);
-    }
-  });
+test("all internal links point into a language folder", async ({ page }) => {
+  for (const { path } of [...PAGES, ...INTL_PAGES]) {
+    await page.goto(path);
+    const bad = await page
+      .locator(
+        "a[href^='/']:not([href^='/de/']):not([href='/de']):not([href^='/en/']):not([href^='/fr/']):not([href^='/api/'])"
+      )
+      .count();
+    expect(bad, `internal link outside /de, /en, /fr on ${path}`).toBe(0);
+  }
 });
 
-test.describe("Services Pages", () => {
-  test("services index renders 3 service cards", async ({ page }) => {
-    await page.goto("/leistungen");
-    await dismissBanners(page);
-
-    await expect(page.locator("h1").first()).toBeVisible();
-
-    // Should have links to service detail pages
-    const serviceLinks = page.locator("a[href*='/leistungen/']");
-    const count = await serviceLinks.count();
-    expect(count).toBeGreaterThanOrEqual(3);
-  });
-
-  test("48h MVP service page loads", async ({ page }) => {
-    await page.goto("/leistungen/48h-mvp");
-    await dismissBanners(page);
-
-    await expect(page.locator("main")).not.toBeEmpty();
-    await expect(page.locator("text=/48h|48 Stunden/i").first()).toBeVisible();
-  });
-
-  test("Individuelle Lösung service page loads", async ({ page }) => {
-    await page.goto("/leistungen/individuelle-loesung");
-    await dismissBanners(page);
-
-    await expect(page.locator("main")).not.toBeEmpty();
-    await expect(
-      page.locator("text=/individuelle Lösung|Ihre individuelle/i").first()
-    ).toBeVisible();
-  });
-
-  test("Betrieb & Wartung service page loads", async ({ page }) => {
-    await page.goto("/leistungen/betrieb-und-wartung");
-    await dismissBanners(page);
-
-    await expect(page.locator("main")).not.toBeEmpty();
-    await expect(
-      page.locator("text=/Betrieb|Wartung/i").first()
-    ).toBeVisible();
-  });
-
-  test("service pages have CTA to /onboarding", async ({ page }) => {
-    await page.goto("/leistungen/48h-mvp");
-    await dismissBanners(page);
-
-    const ctaLink = page
-      .locator("a", { hasText: /Jetzt starten|Projekt starten/i })
-      .last();
-    if (await ctaLink.isVisible().catch(() => false)) {
-      await expect(ctaLink).toHaveAttribute("href", /\/onboarding/);
-    }
-  });
+test("article translations are linked with hreflang", async ({ page }) => {
+  await page.goto("/de/artikel/was-ist-ein-forward-deployed-engineer/");
+  for (const [lang, href] of [
+    ["de", "/de/artikel/was-ist-ein-forward-deployed-engineer/"],
+    ["fr", "/fr/articles/qu-est-ce-qu-un-forward-deployed-engineer/"],
+    ["en", "/en/articles/what-is-a-forward-deployed-engineer/"],
+  ]) {
+    await expect(page.locator(`link[rel=alternate][hreflang=${lang}]`)).toHaveAttribute(
+      "href",
+      `https://nanachimi.digital${href}`
+    );
+  }
+  const jsonLd = await page
+    .locator("script[type='application/ld+json']")
+    .evaluateAll((els) => els.map((e) => e.textContent ?? "").join("\n"));
+  expect(jsonLd).toContain('"@type":"BlogPosting"');
 });
 
-test.describe("Homepage", () => {
-  test("homepage loads with hero section", async ({ page }) => {
-    await page.goto("/");
-    await dismissBanners(page);
+test("feeds, sitemap and llms.txt are published", async ({ request }) => {
+  for (const feed of ["/de/artikel/feed.xml", "/fr/articles/feed.xml", "/en/articles/feed.xml"]) {
+    const res = await request.get(feed);
+    expect(res.status(), feed).toBe(200);
+    expect(await res.text(), feed).toContain("<rss");
+  }
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/en/forward-deployed-engineer/");
+  expect(sitemap).toContain("/fr/articles/qu-est-ce-qu-un-forward-deployed-engineer/");
+  const llms = await request.get("/llms.txt");
+  expect(llms.status()).toBe(200);
+  expect(await llms.text()).toContain("Forward Deployed Engineer");
+});
 
-    await expect(page.locator("main")).not.toBeEmpty();
+test("/en and /fr lead to the FDE page", async ({ request }) => {
+  for (const [from, to] of [
+    ["/en/", "/en/forward-deployed-engineer/"],
+    ["/fr/", "/fr/forward-deployed-engineer/"],
+  ]) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(302);
+    expect(new URL(res.headers()["location"], "http://x").pathname, from).toBe(to);
+  }
+});
 
-    // Hero heading should be visible
-    await expect(
-      page.locator("h1").first()
-    ).toBeVisible();
+test("services page carries the FDE offer and its keywords", async ({ page }) => {
+  await page.goto("/de/leistungen/");
+  await expect(page.locator("h1")).toContainText("Forward Deployed Engineer");
+  for (const id of ["beratung", "fde", "entwicklung", "integration", "qes", "digitales-postfach", "dsgvo", "ai-act", "kleingewerbe", "projekt"]) {
+    await expect(page.locator(`#${id}`), id).toHaveCount(1);
+  }
+  const body = await page.locator("main").innerText();
+  for (const kw of ["Beratung", "Integration", "Entwicklung", "LLM", "SigG", "Digitales Postfach", "DSGVO", "AI Act"]) {
+    expect(body, kw).toContain(kw);
+  }
+  // hreflang links the merged page to the English and French FDE pages
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href", /\/en\/forward-deployed-engineer\/$/);
+  // every "Was ich als FDE übernehme" step links to its article
+  await expect(page.getByRole("link", { name: /Artikel lesen/ })).toHaveCount(6);
+});
 
-    // At least one CTA to /onboarding
-    const onboardingLink = page.locator("a[href='/onboarding']").first();
-    await expect(onboardingLink).toBeVisible();
-  });
+test("no prices, no 24/7 promise and no old KI-Check wording on the site", async ({ page }) => {
+  const PRICE = /\b(ab|from|à partir de)\s+\d[\d.,]*\s*€|\d[\d.,]*\s*€\s*(\/|pro|im)\s*Monat|\b\d{2,}[\d.,]*\s*€(?!\s*[–-])/i;
+  for (const path of [
+    "/de/",
+    "/de/leistungen/",
+    "/de/leistungen/erstgespraech/",
+    "/de/leistungen/ki-automatisierung/",
+    "/de/leistungen/ki-assistent/",
+    "/de/leistungen/betrieb-und-wartung/",
+    "/de/region/",
+    "/de/ueber-mich/",
+    "/en/forward-deployed-engineer/",
+    "/fr/forward-deployed-engineer/",
+  ]) {
+    await page.goto(path);
+    // budget ranges in the project request form are the visitor's choice, not prices
+    const text = await page.locator("main").evaluate((m) => {
+      const clone = m.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll("form").forEach((f) => f.remove());
+      return clone.innerText;
+    });
+    expect(text, path).not.toMatch(PRICE);
+    expect(text, path).not.toMatch(/24\s*\/\s*7/);
+    expect(text, path).not.toMatch(/KI-Check/i);
+  }
+});
 
-  test("homepage has trust signals / stats", async ({ page }) => {
-    await page.goto("/");
-    await dismissBanners(page);
+test("years of experience are counted from 2015", async ({ page }) => {
+  await page.goto("/de/ueber-mich/");
+  const years = new Date().getFullYear() - 2015;
+  await expect(page.getByText(`${years}+ Jahre Erfahrung`).first()).toBeVisible();
+});
 
-    // Check for trust signals like "48h" or experience mentions
-    await expect(
-      page.locator("text=/48h|Erfahrung|Aus einer Hand/i").first()
-    ).toBeVisible();
-  });
+test("region page covers all five cities", async ({ page }) => {
+  await page.goto("/de/region/");
+  for (const city of ["Karlsruhe", "Rastatt", "Ettlingen", "Baden-Baden", "Kehl"]) {
+    await expect(page.getByRole("heading", { name: `KI-Automatisierung in ${city}` })).toBeVisible();
+  }
+});
+
+test("unknown page returns 404", async ({ page }) => {
+  const res = await page.goto("/de/gibt-es-nicht/");
+  expect(res?.status()).toBe(404);
+});
+
+test("root redirects to the German version", async ({ page, request }) => {
+  const res = await request.get("/", { maxRedirects: 0 });
+  expect(res.status()).toBe(302);
+  expect(new URL(res.headers()["location"], "http://x").pathname).toBe("/de/");
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/de\/$/);
+  await expect(page.locator("h1").first()).toHaveText(/Weniger Büroarbeit/);
+});
+
+test("old URLs redirect permanently into /de", async ({ request }) => {
+  for (const [from, to] of [
+    ["/leistungen/48h-mvp", "/de/leistungen/ki-automatisierung/"],
+    ["/onboarding", "/de/kontakt/"],
+    ["/affiliates", "/de/"],
+    ["/leistungen", "/de/leistungen/"],
+    ["/leistungen/ki-check/", "/de/leistungen/erstgespraech/"],
+    ["/de/leistungen/ki-check/", "/de/leistungen/erstgespraech/"],
+    ["/kontakt/", "/de/kontakt/"],
+    ["/impressum", "/de/impressum/"],
+    ["/portfolio/cerebra", "/de/portfolio/cerebra/"],
+    ["/de/forward-deployed-engineer/", "/de/leistungen/"],
+    ["/de/forward-deployed-engineer", "/de/leistungen/"],
+  ]) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(301);
+    expect(new URL(res.headers()["location"], "http://x").pathname, from).toBe(to);
+  }
+});
+
+test("portfolio images are not redirected", async ({ request }) => {
+  const res = await request.get("/portfolio/cerebra-cover.png", { maxRedirects: 0 });
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("image/png");
+});
+
+test("security headers are set", async ({ request }) => {
+  const res = await request.get("/");
+  expect(res.headers()["x-frame-options"]).toBe("DENY");
+  expect(res.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
 });
