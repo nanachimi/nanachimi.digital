@@ -597,8 +597,8 @@ export function Hero() {
               </div>
 
               <div className="rounded-xl border border-white/10 bg-[#1a1d24]/90 backdrop-blur-sm px-5 py-3 shadow-lg text-center">
-                <div className="text-2xl font-black text-[#FFC62C]">1</div>
-                <div className="text-xs text-[#5a5e66]">Ansprechpartner, Analyse bis Betrieb</div>
+                <div className="text-2xl font-black text-[#FFC62C]">CKAD</div>
+                <div className="text-xs text-[#5a5e66]">& ISTQB zertifiziert</div>
               </div>
             </div>
           </div>
