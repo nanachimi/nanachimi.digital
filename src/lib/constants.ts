@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   name: "NanaChimi Digital",
   url: "https://nanachimi.digital",
   description:
-    "KI-Beratung, Entwicklung und Integration zwischen Frankfurt und Freiburg — über Stuttgart, Karlsruhe, Baden-Baden und Kehl. Weniger Routinearbeit, mehr Zeit für Ihre Kunden — von der Analyse bis zum laufenden Betrieb.",
+    "KI-Beratung, Entwicklung und Integration zwischen Frankfurt und Freiburg — über Mannheim, Stuttgart, Karlsruhe, Baden-Baden und Kehl. Weniger Routinearbeit, mehr Zeit für Ihre Kunden — von der Analyse bis zum laufenden Betrieb.",
   contactEmail: "info@nanachimi.digital",
   founder: "Achille Nana Chimi",
   location: "67227 Frankenthal, Deutschland",
@@ -35,6 +35,7 @@ export const YEARS_OF_EXPERIENCE =
 /** Cities served — used in copy, the /region page and structured data. */
 export const REGION_CITIES = [
   "Frankfurt am Main",
+  "Mannheim",
   "Stuttgart",
   "Karlsruhe",
   "Ettlingen",
@@ -44,7 +45,7 @@ export const REGION_CITIES = [
   "Freiburg im Breisgau",
 ] as const;
 
-/** On-site area (widened 2026-12-12): Frankfurt to Freiburg via Stuttgart, Karlsruhe, Baden-Baden, Kehl. */
+/** On-site area (widened 2026-12-12): Frankfurt to Freiburg via Mannheim, Stuttgart, Karlsruhe, Baden-Baden, Kehl. */
 export const REGION_LABEL = "Frankfurt bis Freiburg";
 
 export const WHATSAPP_DEFAULT_MESSAGE =

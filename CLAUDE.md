@@ -22,7 +22,7 @@ About 80 % of clients are larger companies giving freelance contracts; Kleingewe
 
 ## Target Clients
 - Kleingewerbe, Handwerksbetriebe, Praxen, Büros, Dienstleister, Gastronomie/Hotellerie
-- Region (widened 2026-12-12): on site from Frankfurt to Freiburg — Frankfurt am Main, Stuttgart, Karlsruhe,
+- Region (widened 2026-12-12): on site from Frankfurt to Freiburg — Frankfurt am Main, Mannheim, Stuttgart, Karlsruhe,
   Ettlingen, Rastatt, Baden-Baden, Kehl, Freiburg im Breisgau (`REGION_CITIES`/`REGION_LABEL` in constants.ts,
   city texts in src/data/region.ts — keep them specific to avoid doorway pages); remote everywhere
 - Want to optimize everyday processes with AI; non-technical, time-poor, careful with money

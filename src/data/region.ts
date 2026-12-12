@@ -24,6 +24,17 @@ export const regionCities: RegionCity[] = [
     ],
   },
   {
+    name: "Mannheim",
+    id: "mannheim",
+    intro:
+      "Mannheim ist das Zentrum der Metropolregion Rhein-Neckar: Industrie, Handel, Logistik rund um einen der großen Binnenhäfen Europas und eine starke Hochschullandschaft. Viele Abläufe hängen an Dokumenten, die zwischen Partnern hin- und hergehen.",
+    useCases: [
+      "Fracht-, Liefer- und Zolldokumente automatisch auslesen und zuordnen",
+      "KI an ERP- und Logistiksysteme anbinden",
+      "Kunden- und Händleranfragen vorsortieren und Antworten vorbereiten",
+    ],
+  },
+  {
     name: "Stuttgart",
     id: "stuttgart",
     intro:

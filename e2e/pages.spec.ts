@@ -165,7 +165,7 @@ test("years of experience are counted from 2015", async ({ page }) => {
 
 test("region page covers every city from Frankfurt to Freiburg", async ({ page }) => {
   await page.goto("/de/region/");
-  for (const city of ["Frankfurt am Main", "Stuttgart", "Karlsruhe", "Ettlingen", "Rastatt", "Baden-Baden", "Kehl", "Freiburg im Breisgau"]) {
+  for (const city of ["Frankfurt am Main", "Mannheim", "Stuttgart", "Karlsruhe", "Ettlingen", "Rastatt", "Baden-Baden", "Kehl", "Freiburg im Breisgau"]) {
     await expect(page.getByRole("heading", { name: `KI-Beratung & Automatisierung in ${city}` })).toBeVisible();
   }
 });

@@ -6,9 +6,9 @@ import { CTASection } from "@/components/sections/CTASection";
 import { SITE_CONFIG } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "KI-Beratung & Automatisierung von Frankfurt bis Freiburg — Stuttgart, Karlsruhe, Baden-Baden, Kehl",
+  title: "KI-Beratung & Automatisierung von Frankfurt bis Freiburg — Mannheim, Stuttgart, Karlsruhe, Kehl",
   description:
-    "KI-Beratung, Entwicklung und Automatisierung vor Ort zwischen Frankfurt und Freiburg: Stuttgart, Karlsruhe, Ettlingen, Rastatt, Baden-Baden und Kehl. Kostenloses Erstgespräch per Video oder vor Ort.",
+    "KI-Beratung, Entwicklung und Automatisierung vor Ort zwischen Frankfurt und Freiburg: Mannheim, Stuttgart, Karlsruhe, Ettlingen, Rastatt, Baden-Baden und Kehl. Kostenloses Erstgespräch per Video oder vor Ort.",
   alternates: { canonical: "/de/region/" },
 };
 
@@ -43,7 +43,7 @@ export default function RegionPage() {
               KI-Beratung &amp; Automatisierung von Frankfurt bis Freiburg
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#8B8F97]">
-              Vor Ort arbeite ich entlang der Achse Frankfurt – Stuttgart – Karlsruhe –
+              Vor Ort arbeite ich entlang der Achse Frankfurt – Mannheim – Stuttgart – Karlsruhe –
               Baden-Baden – Kehl – Freiburg: als Forward Deployed Engineer in Ihrem Team
               oder für Kleingewerbe, die Abläufe mit KI vereinfachen wollen. Gespräche
               finden per Video statt, auf Wunsch auch vor Ort; remote arbeite ich
@@ -102,7 +102,7 @@ export default function RegionPage() {
           <div className="mx-auto mt-16 max-w-4xl rounded-2xl border bg-[#f8f8f6] p-8">
             <h2 className="text-xl font-bold">Ihr Ort ist nicht dabei?</h2>
             <p className="mt-2 text-muted-foreground">
-              Auch Orte dazwischen gehören dazu, etwa Darmstadt, Heidelberg, Mannheim,
+              Auch Orte dazwischen gehören dazu, etwa Darmstadt, Heidelberg,
               Pforzheim, Bruchsal, Bühl, Achern oder Offenburg. Das Erstgespräch findet
               ohnehin per Video statt.
             </p>
