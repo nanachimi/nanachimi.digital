@@ -18,9 +18,8 @@ export const SITE_CONFIG = {
   /**
    * WhatsApp number in international format, digits only (no +, no spaces),
    * e.g. "4917612345678". Used for all "Projekt starten" CTAs.
-   * TODO(owner): set the real number — the e2e test fails while this is a placeholder.
    */
-  whatsappNumber: "49XXXXXXXXXXX",
+  whatsappNumber: "4915510593043",
 } as const;
 
 /** First year of professional experience (B.Sc. and Accenture, 2015). */
