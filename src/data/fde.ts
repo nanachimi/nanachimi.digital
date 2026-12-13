@@ -108,24 +108,28 @@ export const fdeContent: Record<Locale, FdeContent> = {
       items: [
         {
           id: "beratung",
+          article: "ki-use-cases-finden",
           tag: "Beratung",
           title: "KI-Beratung & Strategie",
           text: "Anwendungsfälle finden und priorisieren, Nutzen, Aufwand und Risiken realistisch bewerten, Architektur- und Anbieterentscheidungen vorbereiten — herstellerunabhängig.",
         },
         {
           id: "fde",
+          article: "was-ist-ein-forward-deployed-engineer",
           tag: "FDE",
           title: "Forward Deployed Engineering",
           text: "Ich arbeite direkt in Ihrem Team, verstehe die Abläufe vor Ort und bringe die Lösung vom Prototyp mit echten Daten bis in den stabilen Produktivbetrieb.",
         },
         {
           id: "entwicklung",
+          article: "llm-anwendungen",
           tag: "AI · LLM · Entwicklung",
           title: "KI- & LLM-Entwicklung",
           text: "LLM-Anwendungen mit RAG, Tool-Calling, MCP-Servern und Agenten sowie die Software drumherum: Java/Spring Boot, TypeScript, Python — mit automatisierten Tests und CI/CD.",
         },
         {
           id: "integration",
+          article: "ki-integration",
           tag: "Integration",
           title: "Integration in bestehende Systeme",
           text: "Anbindung an SAP und andere ERP-Systeme, Dokumentenmanagement, APIs, Datenbanken und Event-Streams wie Kafka — damit KI mit Ihren Daten und Abläufen arbeitet.",
@@ -139,18 +143,21 @@ export const fdeContent: Record<Locale, FdeContent> = {
         },
         {
           id: "digitales-postfach",
+          article: "ki-integration",
           tag: "Digitales Postfach",
           title: "Digitales Postfach & Posteingang",
           text: "Eingehende Post digital empfangen, mit KI klassifizieren, Daten auslesen und an die richtige Stelle leiten — einschließlich der Anbindung elektronischer Postfächer wie eBO oder beBPo.",
         },
         {
           id: "dsgvo",
+          article: "ki-integration",
           tag: "DSGVO",
           title: "Datenschutz nach DSGVO",
           text: "Privacy by Design: Datenflüsse, Auftragsverarbeitung, EU-Hosting, Pseudonymisierung und Löschkonzepte — technisch umgesetzt und mit Ihrem Datenschutzbeauftragten abgestimmt.",
         },
         {
           id: "ai-act",
+          article: "ki-in-produktion",
           tag: "AI Act",
           title: "EU AI Act umsetzen",
           text: "Einordnung Ihrer KI-Anwendungen nach Risikoklassen, Transparenz- und Dokumentationspflichten, menschliche Aufsicht und KI-Kompetenz im Team — als technische Umsetzung, ergänzend zu Ihrer Rechtsberatung.",
@@ -384,24 +391,28 @@ export const fdeContent: Record<Locale, FdeContent> = {
       items: [
         {
           id: "beratung",
+          article: "ki-use-cases-finden",
           tag: "Conseil",
           title: "Conseil & stratégie IA",
           text: "Identifier et prioriser les cas d'usage, évaluer de façon réaliste bénéfices, effort et risques, préparer les choix d'architecture et de fournisseurs — en toute indépendance.",
         },
         {
           id: "fde",
+          article: "was-ist-ein-forward-deployed-engineer",
           tag: "FDE",
           title: "Forward Deployed Engineering",
           text: "Je travaille directement dans votre équipe, je comprends les processus sur le terrain et j'amène la solution du prototype sur données réelles jusqu'à la production.",
         },
         {
           id: "entwicklung",
+          article: "llm-anwendungen",
           tag: "IA · LLM · Développement",
           title: "Développement IA & LLM",
           text: "Applications LLM avec RAG, appels d'outils, serveurs MCP et agents, ainsi que le logiciel autour : Java/Spring Boot, TypeScript, Python — avec tests automatisés et CI/CD.",
         },
         {
           id: "integration",
+          article: "ki-integration",
           tag: "Intégration",
           title: "Intégration aux systèmes existants",
           text: "Connexion à SAP et aux autres ERP, à la GED, aux API, bases de données et flux d'événements comme Kafka — pour que l'IA travaille avec vos données et vos processus.",
@@ -415,18 +426,21 @@ export const fdeContent: Record<Locale, FdeContent> = {
         },
         {
           id: "digitales-postfach",
+          article: "ki-integration",
           tag: "Boîte aux lettres numérique",
           title: "Boîte aux lettres numérique & courrier entrant",
           text: "Recevoir le courrier entrant sous forme numérique, le classer avec l'IA, en extraire les données et l'acheminer au bon service — y compris la connexion aux boîtes aux lettres électroniques officielles allemandes (eBO, beBPo).",
         },
         {
           id: "dsgvo",
+          article: "ki-integration",
           tag: "RGPD",
           title: "Protection des données (RGPD)",
           text: "Privacy by design : flux de données, sous-traitance, hébergement dans l'UE, pseudonymisation et politiques de suppression — mis en œuvre techniquement, en accord avec votre DPO.",
         },
         {
           id: "ai-act",
+          article: "ki-in-produktion",
           tag: "AI Act",
           title: "Mettre en œuvre l'AI Act européen",
           text: "Classification de vos applications d'IA par niveau de risque, obligations de transparence et de documentation, contrôle humain et culture IA des équipes — côté technique, en complément de votre conseil juridique.",
@@ -650,24 +664,28 @@ export const fdeContent: Record<Locale, FdeContent> = {
       items: [
         {
           id: "beratung",
+          article: "ki-use-cases-finden",
           tag: "Consulting",
           title: "AI consulting & strategy",
           text: "Find and prioritize use cases, assess value, effort and risk realistically, prepare architecture and vendor decisions — vendor-neutral.",
         },
         {
           id: "fde",
+          article: "was-ist-ein-forward-deployed-engineer",
           tag: "FDE",
           title: "Forward Deployed Engineering",
           text: "I work directly inside your team, learn how things really run and take the solution from a prototype on real data to stable production.",
         },
         {
           id: "entwicklung",
+          article: "llm-anwendungen",
           tag: "AI · LLM · Development",
           title: "AI & LLM development",
           text: "LLM applications with RAG, tool calling, MCP servers and agents, plus the software around them: Java/Spring Boot, TypeScript, Python — with automated tests and CI/CD.",
         },
         {
           id: "integration",
+          article: "ki-integration",
           tag: "Integration",
           title: "Integration into existing systems",
           text: "Connections to SAP and other ERP systems, document management, APIs, databases and event streams such as Kafka — so AI works with your data and processes.",
@@ -681,18 +699,21 @@ export const fdeContent: Record<Locale, FdeContent> = {
         },
         {
           id: "digitales-postfach",
+          article: "ki-integration",
           tag: "Digital mailbox",
           title: "Digital mailbox & inbound mail",
           text: "Receive inbound mail digitally, classify it with AI, extract the data and route it to the right team — including connections to German electronic mailboxes for official communication (eBO, beBPo).",
         },
         {
           id: "dsgvo",
+          article: "ki-integration",
           tag: "GDPR",
           title: "Data protection (GDPR)",
           text: "Privacy by design: data flows, processing agreements, EU hosting, pseudonymisation and deletion policies — implemented technically and aligned with your DPO.",
         },
         {
           id: "ai-act",
+          article: "ki-in-produktion",
           tag: "AI Act",
           title: "Implementing the EU AI Act",
           text: "Classifying your AI applications by risk level, transparency and documentation duties, human oversight and AI literacy in your team — on the technical side, alongside your legal counsel.",
