@@ -56,6 +56,8 @@ Visitors state their budget in the project request form instead.
 - Cloudflare Workers (free plan) — static assets + Worker, configured in `wrangler.jsonc`
 - GitHub Actions: lint → types → unit → build → e2e → D1 migrations → deploy → smoke test (auto-rollback)
 - Budget: max. 5 €/month total hosting cost
+- Every change goes through the git repo (rule, 2026-12-13): commit, push, PR to `master`; the pipeline deploys.
+  No manual `npm run deploy` / `wrangler deploy`.
 
 ## Architecture Rules
 - Keep the site static; only booking needs server code
