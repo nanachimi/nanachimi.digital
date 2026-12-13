@@ -157,6 +157,15 @@ test("no prices, no 24/7 promise and no old KI-Check wording on the site", async
   }
 });
 
+test("about page: profile illustration in the hero, photo and LinkedIn in the profile", async ({ page }) => {
+  await page.goto("/de/ueber-mich/");
+  const hero = page.locator("section").first();
+  await expect(hero.getByTestId("profile-visual")).toBeVisible();
+  await expect(hero.locator('img[src*="founder"]')).toHaveCount(0);
+  await expect(page.locator('img[src*="founder"]')).toHaveCount(1);
+  await expect(page.getByRole("link", { name: /LinkedIn-Profil/ })).toHaveAttribute("href", "https://www.linkedin.com/in/nanachimi/");
+});
+
 test("years of experience are counted from 2015", async ({ page }) => {
   await page.goto("/de/ueber-mich/");
   const years = new Date().getFullYear() - 2015;

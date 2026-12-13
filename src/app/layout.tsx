@@ -126,7 +126,7 @@ const jsonLd = {
         "EU AI Act",
       ],
       knowsLanguage: ["de", "en", "fr"],
-      sameAs: ["https://github.com/nanachimi"],
+      sameAs: [SITE_CONFIG.linkedinUrl, "https://github.com/nanachimi"],
     },
     {
       "@type": "WebSite",

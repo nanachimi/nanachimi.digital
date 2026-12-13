@@ -5,6 +5,7 @@ export const SITE_CONFIG = {
     "KI-Beratung, Entwicklung und Integration zwischen Frankfurt und Freiburg — über Mannheim, Stuttgart, Karlsruhe, Baden-Baden und Kehl. Weniger Routinearbeit, mehr Zeit für Ihre Kunden — von der Analyse bis zum laufenden Betrieb.",
   contactEmail: "info@nanachimi.digital",
   founder: "Achille Nana Chimi",
+  linkedinUrl: "https://www.linkedin.com/in/nanachimi/",
   location: "67227 Frankenthal, Deutschland",
   /** Full postal address for Impressum (§ 5 DDG requires a street address). */
   // TODO(owner): replace the placeholder street — launch-readiness test fails until then.

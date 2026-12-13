@@ -24,7 +24,8 @@ import {
 } from "lucide-react";
 import { CTASection } from "@/components/sections/CTASection";
 import { WhatsAppButton } from "@/components/cta/WhatsAppButton";
-import { REGION_LABEL, YEARS_OF_EXPERIENCE } from "@/lib/constants";
+import { ProfileVisual } from "@/components/about/ProfileVisual";
+import { REGION_LABEL, SITE_CONFIG, YEARS_OF_EXPERIENCE } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Über mich — Achille Nana Chimi, Forward Deployed Engineer & KI-Automatisierung",
@@ -77,6 +78,12 @@ const timeline = [
       "Großprojekte für die Commerzbank (Cross-Channel-Banking) und Volkswagen (E-Commerce-Plattform) in verteilten Teams mit Microservice-Architektur.",
   },
 ];
+
+/** Career stations for the hero illustration, oldest first. */
+const stations = [...timeline].reverse().map((t) => ({
+  year: t.period.match(/\d{4}/)?.[0] ?? "",
+  company: t.company === "Statistisches Landesamt Rheinland-Pfalz" ? "Statistisches Landesamt RLP" : t.company,
+}));
 
 const principles = [
   {
@@ -237,7 +244,7 @@ const skillCategories = [
 export default function UeberMichPage() {
   return (
     <>
-      {/* Hero with Photo */}
+      {/* Hero with profile illustration */}
       <section className="relative overflow-hidden bg-[#111318] py-20 md:py-28">
         <div className="absolute inset-0">
           <div className="absolute -top-[200px] -right-[200px] h-[600px] w-[600px] rounded-full bg-[#FFC62C]/[0.06] blur-[120px]" />
@@ -245,23 +252,13 @@ export default function UeberMichPage() {
         </div>
         <div className="container relative mx-auto px-4 md:px-6">
           <div className="flex flex-col items-center gap-12 md:flex-row md:items-center md:gap-16">
-            {/* Photo — mobile first */}
-            <div className="shrink-0 md:order-2">
-              <div className="relative">
-                <div className="absolute -inset-2 rounded-2xl bg-gradient-to-br from-[#FFC62C]/30 to-[#FFC62C]/5 blur-md" />
-                <Image
-                  src="/founder.jpg"
-                  alt="Achille Nana Chimi"
-                  width={320}
-                  height={320}
-                  className="relative rounded-2xl object-cover shadow-2xl w-[240px] h-[240px] md:w-[320px] md:h-[320px]"
-                  priority
-                />
-              </div>
+            {/* Illustration of the profile (the photo sits in the profile section) */}
+            <div className="order-2 flex w-full shrink-0 justify-center md:w-auto">
+              <ProfileVisual stations={stations} />
             </div>
 
             {/* Text */}
-            <div className="flex-1 text-center md:text-left md:order-1">
+            <div className="order-1 w-full min-w-0 flex-1 text-center md:text-left">
               <p className="text-sm font-semibold uppercase tracking-widest text-[#FFC62C]">
                 Über mich
               </p>
@@ -287,7 +284,7 @@ export default function UeberMichPage() {
               </p>
 
               {/* Quick facts */}
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#6a6e76]">
+              <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-[#6a6e76] md:justify-start">
                 <span className="flex items-center gap-1.5">
                   <MapPin className="h-4 w-4 text-[#FFC62C]" />
                   {REGION_LABEL}
@@ -302,7 +299,7 @@ export default function UeberMichPage() {
                 </span>
               </div>
 
-              <div className="mt-10 flex gap-4">
+              <div className="mt-10 flex flex-wrap justify-center gap-4 md:justify-start">
                 <WhatsAppButton
                   label="Projekt starten"
                   className="h-14 px-8 text-base font-bold bg-[#FFC62C] text-[#111318] hover:bg-[#e6b228] rounded-xl shadow-[0_0_30px_rgba(255,198,44,0.3)]"
@@ -332,6 +329,28 @@ export default function UeberMichPage() {
             <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">
               Erfahrung aus Großprojekten — für Ihren Betrieb
             </h2>
+            <div className="mt-8 flex flex-wrap items-center gap-5 rounded-2xl border bg-white p-5 shadow-sm">
+              <Image
+                src="/founder.jpg"
+                alt="Achille Nana Chimi"
+                width={80}
+                height={80}
+                className="h-20 w-20 rounded-full object-cover"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="font-bold">Achille Nana Chimi</p>
+                <p className="text-sm text-muted-foreground">Forward Deployed Engineer · ISTQB & CKAD zertifiziert</p>
+              </div>
+              <a
+                href={SITE_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer me"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0A66C2] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#004182]"
+              >
+                <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-[4px] bg-white text-[11px] font-black leading-none text-[#0A66C2]">in</span>
+                LinkedIn-Profil
+              </a>
+            </div>
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
               <p>
                 Nach meinem Studium der Medizinischen Informatik an der{" "}
