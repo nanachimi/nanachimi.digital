@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { NAV_ITEMS } from "@/lib/constants";
+import { NAV_ITEMS, whatsappLink } from "@/lib/constants";
 import { LogoIcon } from "@/components/layout/LogoIcon";
 
 export function Header() {
@@ -15,7 +15,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/de/" className="flex items-center gap-2">
           <LogoIcon className="h-8 w-8" />
           <span className="text-lg font-semibold tracking-tight text-foreground">
             nanachimi<span className="text-[#FFC62C] font-bold">.digital</span>
@@ -34,7 +34,9 @@ export function Header() {
             </Link>
           ))}
           <Button asChild size="sm">
-            <Link href="/onboarding">Projekt starten</Link>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
+              Projekt starten
+            </a>
           </Button>
         </nav>
 
@@ -65,9 +67,15 @@ export function Header() {
                 </Link>
               ))}
               <Button asChild className="mt-4">
-                <Link href="/onboarding" onClick={() => setOpen(false)}>
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta="whatsapp"
+                  onClick={() => setOpen(false)}
+                >
                   Projekt starten
-                </Link>
+                </a>
               </Button>
             </nav>
           </SheetContent>

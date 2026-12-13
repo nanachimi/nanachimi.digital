@@ -51,3 +51,7 @@ playwright-output.txt
 
 # Local scratch / temp files
 /scripts/tmp/
+
+# Cloudflare
+.wrangler/
+.dev.vars

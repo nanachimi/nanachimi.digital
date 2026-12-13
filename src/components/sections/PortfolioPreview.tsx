@@ -32,7 +32,7 @@ export function PortfolioPreview() {
             size="lg"
             className="mt-6 md:mt-0 text-[#8B8F97] hover:text-[#FFC62C] hover:bg-white/5 rounded-xl"
           >
-            <Link href="/portfolio">
+            <Link href="/de/portfolio">
               Alle Projekte
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
@@ -43,7 +43,7 @@ export function PortfolioPreview() {
           {featuredProjects.map((project) => (
             <Link
               key={project.slug}
-              href={`/portfolio/${project.slug}`}
+              href={`/de/portfolio/${project.slug}`}
               className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-sm transition-all duration-300 hover:border-[#FFC62C]/20 hover:bg-white/[0.05] hover:-translate-y-1"
             >
               {/* Image area */}
