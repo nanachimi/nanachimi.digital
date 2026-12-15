@@ -40,6 +40,10 @@ Visitors state their budget in the project request form instead.
 - Project request without a meeting (`#projekt` on /de/leistungen/, /de/kontakt/ and the en/fr FDE pages):
   topics, description, budget range, start, model, location → `POST /api/inquiries` → D1 `inquiries`,
   e-mail to the owner, deleted after 90 days. Options in `src/lib/inquiry.ts`. `npm run anfragen` lists them.
+- Visitor sources (2026-12-15): first-party, server-side, no cookies/script. The Worker records each landing
+  page load (`worker/visits.ts` → D1 `visits`: day, path, referrer host, utm_*, country, device; no IP), deleted
+  after ~13 months. `npm run besucher` (sources, 30 days) and `npm run besucher:seiten`. For partner links use
+  `?utm_source=<site>&utm_medium=referral&utm_campaign=<name>`. No Google Analytics or other third-party tracker.
 
 ## Tech Stack
 - Next.js (static export), TypeScript, Tailwind CSS, shadcn/ui

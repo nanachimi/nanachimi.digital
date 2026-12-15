@@ -8,14 +8,17 @@
  *   POST /api/bookings/cancel               form: id, sig → cancels the booking
  *   POST /api/inquiries                     project request (budget, scope …) without a meeting
  *
- * Scheduled: deletes bookings 90 days after the meeting and project requests
- * 90 days after receipt (data minimisation).
+ * Page loads: records where visitors come from (worker/visits.ts, no cookies).
+ *
+ * Scheduled: deletes bookings 90 days after the meeting, project requests
+ * 90 days after receipt and visit counts after about 13 months (data minimisation).
  */
 import { EmailMessage } from "cloudflare:email";
 import { BOOKING_CONFIG } from "../src/lib/booking/config";
 import { computeSlots, isBookable, isValidDate, addDays, wallClock } from "../src/lib/booking/slots";
 import { buildIcs, zonedToUtc } from "../src/lib/booking/ics";
 import { buildMime } from "./email";
+import { VISIT_RETENTION_DAYS, visitFromRequest, type Visit } from "./visits";
 import {
   INQUIRY_BUDGETS,
   INQUIRY_LIMITS,
@@ -443,6 +446,21 @@ async function sendOwnerMail(
   await env.NOTIFY.send(new EmailMessage(env.NOTIFY_FROM, env.NOTIFY_TO, raw));
 }
 
+// ─── visitor sources ───────────────────────────────────────────────────────
+
+async function recordVisit(env: Env, v: Visit): Promise<void> {
+  try {
+    await env.DB.prepare(
+      "INSERT INTO visits (day, path, source, utm_source, utm_medium, utm_campaign, country, device) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+    )
+      .bind(v.day, v.path, v.source, v.utmSource, v.utmMedium, v.utmCampaign, v.country, v.device)
+      .run();
+  } catch (err) {
+    // Never let measurement break the site.
+    console.error("[visits] insert failed", String(err));
+  }
+}
+
 // ─── entry ──────────────────────────────────────────────────────────────────
 
 export default {
@@ -463,7 +481,10 @@ export default {
       return json({ error: "Interner Fehler. Bitte versuchen Sie es später erneut." }, 500);
     }
 
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    const visit = res.status === 200 ? visitFromRequest(request) : null;
+    if (visit) ctx.waitUntil(recordVisit(env, visit));
+    return res;
   },
 
   async scheduled(_event: ScheduledController, env: Env): Promise<void> {
@@ -473,5 +494,8 @@ export default {
     const inquiryCutoff = new Date(Date.now() - RETENTION_DAYS * 86_400_000).toISOString();
     const inq = await env.DB.prepare("DELETE FROM inquiries WHERE created_at < ?1").bind(inquiryCutoff).run();
     console.log("[retention] deleted", inq.meta.changes, "project requests before", inquiryCutoff);
+    const visitCutoff = new Date(Date.now() - VISIT_RETENTION_DAYS * 86_400_000).toISOString().slice(0, 10);
+    const vis = await env.DB.prepare("DELETE FROM visits WHERE day < ?1").bind(visitCutoff).run();
+    console.log("[retention] deleted", vis.meta.changes, "visit rows before", visitCutoff);
   },
 } satisfies ExportedHandler<Env>;

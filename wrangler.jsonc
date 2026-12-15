@@ -13,7 +13,9 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    // Page loads go through the Worker to record visitor sources (worker/visits.ts);
+    // /_next/* (JS, CSS, page data) is served directly and does not count as a request.
+    "run_worker_first": ["/*", "!/_next/*"]
   },
   "d1_databases": [
     {
