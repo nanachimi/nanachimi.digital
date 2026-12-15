@@ -124,4 +124,5 @@ jobs:
 
       - name: Roll back if the smoke test failed
         if: failure() && steps.deploy.outcome == 'success'
-        run: npx wrangler rollback --message "Automatic rollback: smoke test failed (${{ github.sha }})"
+        run: |
+          npx wrangler rollback --message "Automatic rollback: smoke test failed (${{ github.sha }})"

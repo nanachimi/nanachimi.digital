@@ -12,6 +12,8 @@
     "test:e2e": "playwright test",
     "db:migrate:local": "wrangler d1 migrations apply nanachimi-bookings --local",
     "db:migrate:remote": "wrangler d1 migrations apply nanachimi-bookings --remote",
+    "besucher": "wrangler d1 execute nanachimi-bookings --remote --command \"SELECT source AS quelle, COALESCE(utm_source, '') AS utm_source, COUNT(*) AS besuche, MAX(day) AS zuletzt FROM visits WHERE day >= date('now', '-30 days') AND source <> 'intern' GROUP BY source, utm_source ORDER BY besuche DESC LIMIT 30\"",
+    "besucher:seiten": "wrangler d1 execute nanachimi-bookings --remote --command \"SELECT path AS seite, source AS quelle, COUNT(*) AS besuche FROM visits WHERE day >= date('now', '-30 days') AND source <> 'intern' GROUP BY path, source ORDER BY besuche DESC LIMIT 40\"",
     "anfragen": "wrangler d1 execute nanachimi-bookings --remote --command \"SELECT created_at, name, company, email, budget, topics, substr(description, 1, 300) AS vorhaben FROM inquiries ORDER BY created_at DESC LIMIT 20\"",
     "deploy": "npm run build && wrangler deploy"
   },

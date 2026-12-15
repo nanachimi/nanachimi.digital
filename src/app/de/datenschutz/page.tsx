@@ -61,10 +61,24 @@ export default function DatenschutzPage() {
 
           <h3>Reichweitenmessung</h3>
           <p>
-            Wir nutzen Cloudflare Web Analytics, um anonym zu zählen, wie oft
-            Seiten aufgerufen werden. Dabei werden keine Cookies gesetzt, keine
-            Daten auf Ihrem Gerät gespeichert und keine Nutzerprofile gebildet.
-            Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.
+            Um zu erfahren, über welche Websites und Links Besucher zu uns
+            kommen, zählt unser Server beim ersten Seitenaufruf eines Besuchs
+            folgende Angaben: Datum, aufgerufene Seite, die Domain der
+            verweisenden Website (nicht deren vollständige Adresse),
+            Kampagnenparameter im Link (utm_source, utm_medium, utm_campaign),
+            das Land, das Cloudflare aus der IP-Adresse ableitet, und den
+            Gerätetyp (Mobilgerät oder Desktop).
+          </p>
+          <p>
+            Die IP-Adresse selbst und die vollständige Browserkennung werden
+            dabei nicht gespeichert. Es werden keine Cookies gesetzt, keine
+            Skripte dafür geladen, keine Daten auf Ihrem Gerät gespeichert oder
+            ausgelesen und keine Nutzerprofile gebildet; die Angaben lassen
+            sich keiner Person zuordnen. Sie werden in einer Datenbank bei
+            Cloudflare mit Speicherort in Westeuropa gespeichert und nach 13
+            Monaten gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO
+            (berechtigtes Interesse, die Reichweite der Website und die
+            Wirkung von Verweisen zu messen).
           </p>
 
           <h2>4. Cookies</h2>
